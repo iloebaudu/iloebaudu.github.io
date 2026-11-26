@@ -611,6 +611,36 @@ a:hover { color: var(--c-chocolat); }
   .elastic__item.is-actif .elastic__corps { transform: none; }
 }
 
+/* ---------- Page « À propos » : frise du parcours, citations, école, texte « Lâcher prise » ---------- */
+.citation { margin: 1.2rem 0; padding: .2rem 0 .2rem 1.3rem; border-left: 3px solid var(--c-terre); }
+.citation p { font-family: var(--f-titre); font-style: italic; font-weight: 500; font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.35; color: var(--c-chocolat); margin: 0; }
+
+.parcours { list-style: none; margin: 0; padding: 0; }
+.chapitre { position: relative; display: grid; gap: .5rem 2rem; padding: 0 0 2.6rem 1.6rem; border-left: 2px solid var(--c-lin); }
+.chapitre::before { content: ""; position: absolute; left: -8px; top: .45rem; width: 14px; height: 14px; border-radius: 50%; background: var(--c-terre); box-shadow: 0 0 0 4px var(--c-creme); }
+.chapitre--fin { border-left-color: transparent; padding-bottom: 0; }
+.chapitre--fin .chapitre__annee { font-size: 1.5rem; padding-top: .35rem; }   /* « Aujourd'hui » est plus long qu'une année */
+.chapitre__annee { margin: 0; font-family: var(--f-titre); font-weight: 600; font-size: 2.1rem; line-height: 1; color: var(--c-terre-fonce); }
+.chapitre h3 { margin: 0 0 .6rem; font-size: clamp(1.45rem, 3vw, 1.85rem); }
+.chapitre p { color: var(--c-bois); }
+.chapitre .citation p { color: var(--c-chocolat); }
+@media (min-width: 760px) {
+  .chapitre { grid-template-columns: 7.5rem 1fr; padding-left: 2.2rem; }
+  .chapitre__annee { font-size: 2.4rem; padding-top: .1rem; }
+}
+
+.bloc-texte { background: var(--c-tiare); border: 1px solid var(--c-lin); border-radius: var(--radius); padding: 1.75rem 1.75rem 1.5rem; box-shadow: var(--ombre); }
+.bloc-texte h3 { margin-top: 0; }
+.bloc-texte p { color: var(--c-bois); }
+.signature { font-family: var(--f-titre); font-style: italic; font-size: 1.7rem; margin: 2rem 0 1rem; color: var(--c-terre-fonce); }
+
+.credo p { font-family: var(--f-titre); font-size: clamp(1.2rem, 2.5vw, 1.5rem); line-height: 1.45; margin: 0 0 1.15rem; color: #F7EEE2; text-align: center; text-wrap: balance; }
+.credo__debut { font-style: italic; font-weight: 600; color: #F6DCC6; }
+.credo__fin { font-size: clamp(1.5rem, 3.2vw, 2rem) !important; font-style: italic; font-weight: 600; color: #fff !important; margin-top: 2rem !important; }
+
+.galerie-titre { text-align: center; margin: 2.8rem 0 1.4rem; }
+.galerie-titre:first-of-type { margin-top: 0; }
+
 /* Galerie photos (page À propos) */
 .galerie { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 760px) { .galerie { grid-template-columns: repeat(4, 1fr); gap: 1rem; } }

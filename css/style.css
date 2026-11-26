@@ -419,6 +419,8 @@ a:hover { color: var(--c-chocolat); }
   background: var(--c-sable); color: var(--c-terre-fonce);
 }
 .etapes h3 { font-size: 1.3rem; margin-bottom: .3rem; }
+.etapes li:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* dernière étape seule sur sa ligne : pleine largeur */
+.etapes p + p { margin-top: .8em; }
 .etapes p { margin: 0; color: var(--c-bois); }
 
 /* =====================================================================

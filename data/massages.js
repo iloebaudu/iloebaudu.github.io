@@ -71,9 +71,9 @@ window.MASSAGES = [
     imagePos: "50% 45%",
     imageAlt: "Massage thaï sur futon : la praticienne mobilise les jambes repliées d'une personne allongée",
     accroche: "Pressions et étirements, à la manière d'un yoga accompagné.",
-    origineTexte: "Héritage des temples thaïlandais, il s'inspire de la notion de lignes d'énergie qui parcourent le corps.",
-    deroule: "Pratiqué habillé, en tenue souple, sur un futon au sol : pressions des paumes et des pouces, mobilisations et étirements progressifs.",
-    ressenti: "Une sensation de souplesse et de légèreté, le corps comme « déplié »."
+    origineTexte: "Héritage des temples thaïlandais, il suit les lignes d'énergie qui parcourent le corps.",
+    deroule: "Pratiqué habillé, en tenue souple, sur un futon au sol : pressions profondes le long des lignes d'énergie, mobilisations articulaires et étirements doux inspirés du yoga.",
+    ressenti: "Sensation d'avoir grandi, le corps « déplié », le souffle plus libre, un regain d'énergie."
   },
   {
     id: "californien",

@@ -50,7 +50,7 @@ window.MASSAGES = [
     accroche: "Le massage traditionnel polynésien, transmis de génération en génération.",
     origineTexte: "Pratique ancestrale des îles de la Société, le Taurumi accompagnait autrefois la vie de famille et les grands moments du quotidien polynésien.",
     deroule: "Pétrissage ciblé et profond, travail musculaire appuyé et mobilisation douce du corps. Un massage dynamique sur mesure pour libérer les raideurs et réveiller le corps.",
-    ressenti: "Une sensation de vague qui délie les tensions, réchauffe le corps et laisse une profonde impression de lâcher-prise."
+    ressenti: "Une agréable chaleur qui parcourt le corps, une sensation de légèreté musculaire et un regain d'énergie."
   },
   {
     id: "lomi-lomi",

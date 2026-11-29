@@ -9,8 +9,17 @@
   "use strict";
 
   /* Petite fonction de sécurité : échappe le texte avant de l'insérer en HTML */
+  /* Typographie française : espaces insécables avant : ; ! ? » € % et dans « 1 h 30 », « 3 jours »
+     (évite qu'un « : » ou un « € » se retrouve seul au début d'une ligne) */
+  function typo(t) {
+    return t
+      .replace(/ +([:;!?»€%])/g, "\u00a0$1")
+      .replace(/« +/g, "«\u00a0")
+      .replace(/(\d) (h|jours?|km|min)\b/g, "$1\u00a0$2")
+      .replace(/(\bh) (\d)/g, "$1\u00a0$2");
+  }
   function esc(txt) {
-    return String(txt == null ? "" : txt)
+    return typo(String(txt == null ? "" : txt))
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
@@ -45,7 +54,7 @@
   }
   function htmlTarifs(source) {
     return tarifsDe(source).map(function (t) {
-      return "<li><span>" + esc(t.duree) + "</span> <strong>" + esc(t.prix) + " €</strong></li>";
+      return "<li><span>" + esc(t.duree) + "</span> <strong>" + esc(t.prix) + "\u00a0€</strong></li>";
     }).join("");
   }
   if (window.TARIFS) {
@@ -53,7 +62,7 @@
     // Blocs de tarifs détaillés : <span data-prix="0"> = premier tarif, etc.
     document.querySelectorAll("[data-prix]").forEach(function (el) {
       var t = tarifsDe(el.getAttribute("data-source"))[+el.getAttribute("data-prix")];
-      if (t) el.textContent = t.prix + " €";
+      if (t) el.textContent = t.prix + "\u00a0€";
     });
     document.querySelectorAll("[data-duree]").forEach(function (el) {
       var t = tarifsDe(el.getAttribute("data-source"))[+el.getAttribute("data-duree")];

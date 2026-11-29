@@ -71,6 +71,10 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 
+/* Retours à la ligne soignés : pas de mot isolé en fin de paragraphe, titres équilibrés */
+p, li, dd, blockquote { text-wrap: pretty; overflow-wrap: break-word; }
+h1, h2, h3 { text-wrap: balance; }
+
 h1, h2, h3 {
   font-variant-numeric: lining-nums;
   font-family: var(--f-titre);

@@ -5,6 +5,7 @@
      - 3 jours, 630 €  : Lomi-lomi, californien, pierres chaudes
      - 4 jours, 840 €  : Taurumi, massage thaï, Tan Tien Touch
      - tarifs adaptés pour les autofinancements (champ « financement »)
+   - prérequis : Taurumi, pierres chaudes et Tan Tien Touch demandent d'avoir suivi au moins une formation en massage
 
    👉 À compléter : « dates » (pour l'instant « À venir »).
       Vous pouvez aussi ajouter un champ « places: "6 places", » dans une formation :
@@ -28,7 +29,7 @@ window.FORMATIONS = [
     duree: "4 jours",
     prix: "840 €",
     lieu: "Cabinet – Les Mages",
-    public: "Tous niveaux, aucun prérequis",
+    public: "Avoir suivi au moins une formation en massage",
     financement: "Tarifs adaptés pour les autofinancements"
   },
   {
@@ -75,7 +76,7 @@ window.FORMATIONS = [
     duree: "3 jours",
     prix: "630 €",
     lieu: "Cabinet – Les Mages",
-    public: "Personnes pratiquant déjà le massage",
+    public: "Avoir suivi au moins une formation en massage",
     financement: "Tarifs adaptés pour les autofinancements"
   },
   {
@@ -105,7 +106,7 @@ window.FORMATIONS = [
     duree: "4 jours",
     prix: "840 €",
     lieu: "Cabinet – Les Mages",
-    public: "Tous niveaux",
+    public: "Avoir suivi au moins une formation en massage",
     financement: "Tarifs adaptés pour les autofinancements"
   }
 ];

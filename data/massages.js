@@ -95,7 +95,7 @@ window.MASSAGES = [
     imageAlt: "Mains posant des pierres chaudes de basalte sur un dos",
     accroche: "La chaleur des pierres volcaniques pour un relâchement en profondeur.",
     origineTexte: "L'usage de pierres chauffées pour se détendre se retrouve dans de nombreuses cultures, des Amériques à l'Asie.",
-    deroule: "Des pierres de basalte lisses et chaudes sont posées sur le corps puis utilisées comme prolongement des mains, en alternance avec des mouvements à l'huile.",
+    deroule: "Des pierres de basalte des plages de Tahiti sont utilisées chaudes pour masser. Les pierres peuvent aussi être posées sur le corps pour libérer des tensions, et les pierres semi-précieuses travaillent sur l'harmonisation des chakras.",
     ressenti: "Une chaleur douce et diffuse qui enveloppe le corps et invite à un lâcher-prise total."
   },
   {

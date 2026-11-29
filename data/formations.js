@@ -3,7 +3,7 @@
    ---------------------------------------------------------------------
    Durées et tarifs fournis par Isabelle :
      - 3 jours, 630 €  : Lomi-lomi, californien, pierres chaudes
-     - 4 jours, 840 €  : Taurumi, massage thaï, massage du ventre
+     - 4 jours, 840 €  : Taurumi, massage thaï, Tan Tien Touch
      - tarifs adaptés pour les autofinancements (champ « financement »)
 
    👉 À compléter : « dates » (pour l'instant « À venir »).
@@ -95,12 +95,12 @@ window.FORMATIONS = [
   },
   {
     exemple: false,
-    id: "formation-ventre",
-    titre: "Formation au massage du ventre",
-    sousTitre: "Un massage doux et enveloppant du ventre",
+    id: "formation-tan-tien-touch",
+    titre: "Formation au Tan Tien Touch",
+    sousTitre: "Un massage du ventre de tradition chinoise taoïste",
     image: "images/formation-gestes-bras-800.jpg",
     imageAlt: "Gros plan sur des mains effectuant des pressions douces",
-    description: "Apprenez un massage du ventre doux et enveloppant : installation dans le respect de l'intimité, mouvements circulaires, lissages, pressions légères et accompagnement de la respiration.",
+    description: "Apprenez le Tan Tien Touch, massage du ventre venu de la Chine taoïste : pressions variées sur l'ensemble des organes, couplées avec le son et la couleur qui leur correspondent.",
     dates: "À venir",                                 // dates des prochaines sessions : à compléter
     duree: "4 jours",
     prix: "840 €",

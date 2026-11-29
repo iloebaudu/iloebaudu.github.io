@@ -50,7 +50,7 @@ Ces photos sont encore provisoires. Lien source : `https://unsplash.com/photos/<
 
 | Fichier | Où elle apparaît | Sujet | Identifiant Unsplash | À remplacer par |
 |---|---|---|---|---|
-| `formation-gestes-bras` | Massages (massage du ventre) | Mains, pressions douces | `photo-1611073615830-9f76902c10fe` | **Photo d'un massage du ventre** |
+| `formation-gestes-bras` | Massages (Tan Tien Touch) | Mains, pressions douces | `photo-1611073615830-9f76902c10fe` | **Photo d'un Tan Tien Touch** |
 | `reflexologie-pieds-fleurs` | Accueil, Réflexologie, Massages | Pieds dans une vasque fleurie | `photo-1519415510236-718bdfcd89c8` | Photo d'une séance de réflexologie |
 | `lomi-lomi-hawaii-kauai` | Massages (Lomi-lomi) | Côte de Kauai, Hawaï | `photo-1598135753163-6167c1a1ad65` | Photo d'un Lomi-lomi (ou garder) |
 | `domicile-piece-lumineuse` | Cabinet & domicile, bloc « À domicile » | Pièce de vie lumineuse | `photo-1613545325268-9265e1609167` | Table installée à domicile |

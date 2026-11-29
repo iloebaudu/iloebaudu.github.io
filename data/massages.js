@@ -111,14 +111,14 @@ window.MASSAGES = [
     ressenti: "Une détente rapide des épaules et de la nuque, et une sensation de légèreté pour repartir du bon pied."
   },
   {
-    id: "massage-ventre",
-    nom: "Massage du ventre",
-    origine: "Asie",
+    id: "tan-tien-touch",
+    nom: "Tan Tien Touch",
+    origine: "Chine taoïste",
     image: "images/formation-gestes-bras-800.jpg",
     imageAlt: "Gros plan sur des mains effectuant des pressions douces",
     accroche: "Un massage doux et enveloppant du ventre, centre de nos émotions.",
-    origineTexte: "Le massage du ventre est présent dans de nombreuses traditions, notamment en Asie, où le ventre est considéré comme un centre d'énergie.",
-    deroule: "Des mouvements lents et circulaires, des lissages et de légères pressions sont réalisés sur le ventre avec une huile tiède, dans le respect de votre confort.",
+    origineTexte: "Issu de la Chine taoïste, où le ventre est considéré comme un centre d'énergie.",
+    deroule: "Tous les organes sont travaillés par des pressions variées, couplées avec le son et la couleur qui leur correspondent.",
     ressenti: "Une sensation d'apaisement, de chaleur et de relâchement, idéale pour se recentrer."
   },
   {

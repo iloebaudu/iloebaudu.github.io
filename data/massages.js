@@ -84,7 +84,7 @@ window.MASSAGES = [
     imageAlt: "Praticienne massant la nuque et le visage d'une personne allongée sur une table",
     accroche: "La douceur à l'état pur, pour une détente profonde.",
     origineTexte: "Né en Californie dans les années 1970, il s'inscrit dans une approche globale de la relaxation.",
-    deroule: "Lissages lents et enveloppants, pétrissages légers et mouvements harmonieux sur l'ensemble du corps, avec une huile neutre ou parfumée.",
+    deroule: "Lissages lents et enveloppants, pétrissages légers et mouvements harmonieux sur l'ensemble du corps, afin de redonner à la personne son unité corporelle.",
     ressenti: "Un profond bien-être, une sensation d'unité du corps et un vrai temps pour soi."
   },
   {

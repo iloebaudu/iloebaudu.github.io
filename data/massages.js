@@ -60,8 +60,8 @@ window.MASSAGES = [
     imageAlt: "Côte verdoyante de Kauai à Hawaï bordée par l'océan",
     accroche: "Le cousin hawaïen du Taurumi, fluide comme l'océan.",
     origineTexte: "Issu de la tradition hawaïenne, le Lomi-lomi est lié à la philosophie de l'harmonie entre le corps, l'esprit et la nature.",
-    deroule: "De longs mouvements continus des avant-bras parcourent le corps d'un seul geste, avec une huile chaude.",
-    ressenti: "Un bercement ample et rythmé, idéal pour relâcher le mental et retrouver de la légèreté."
+    deroule: "Pratiqué principalement avec les avant-bras, ce massage offre un toucher enveloppant et bien présent, fluide de la tête aux pieds.",
+    ressenti: "La large surface de contact des avant-bras procure une sensation de sécurité et de maintien, à la fois doux et puissant."
   },
   {
     id: "thai",

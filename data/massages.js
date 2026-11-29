@@ -49,7 +49,7 @@ window.MASSAGES = [
     imageAlt: "Fleurs de tiaré, perles de Tahiti et pochon de massage posés sur une nacre",
     accroche: "Le massage traditionnel polynésien, transmis de génération en génération.",
     origineTexte: "Pratique ancestrale des îles de la Société, le Taurumi accompagnait autrefois la vie de famille et les grands moments du quotidien polynésien.",
-    deroule: "Mains, avant-bras et coudes glissent en longs mouvements enveloppants, au rythme de la respiration, avec un monoï chaud parfumé à la fleur de tiaré.",
+    deroule: "Pétrissage ciblé et profond, travail musculaire appuyé et mobilisation douce du corps. Un massage dynamique sur mesure pour libérer les raideurs et réveiller le corps.",
     ressenti: "Une sensation de vague qui délie les tensions, réchauffe le corps et laisse une profonde impression de lâcher-prise."
   },
   {

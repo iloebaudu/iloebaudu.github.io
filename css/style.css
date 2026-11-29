@@ -640,9 +640,6 @@ a:hover { color: var(--c-chocolat); }
 .bloc-texte p { color: var(--c-bois); }
 .signature { font-family: var(--f-titre); font-style: italic; font-size: 1.7rem; margin: 2rem 0 1rem; color: var(--c-terre-fonce); }
 
-.credo p { font-family: var(--f-titre); font-size: clamp(1.2rem, 2.5vw, 1.5rem); line-height: 1.45; margin: 0 0 1.15rem; color: #F7EEE2; text-align: center; text-wrap: balance; }
-.credo__debut { font-style: italic; font-weight: 600; color: #F6DCC6; }
-.credo__fin { font-size: clamp(1.5rem, 3.2vw, 2rem) !important; font-style: italic; font-weight: 600; color: #fff !important; margin-top: 2rem !important; }
 
 .galerie-titre { text-align: center; margin: 2.8rem 0 1.4rem; }
 .galerie-titre:first-of-type { margin-top: 0; }

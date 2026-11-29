@@ -113,7 +113,7 @@ window.MASSAGES = [
   {
     id: "massage-ventre",
     nom: "Massage du ventre",
-    origine: "Traditions du monde",
+    origine: "Asie",
     image: "images/formation-gestes-bras-800.jpg",
     imageAlt: "Gros plan sur des mains effectuant des pressions douces",
     accroche: "Un massage doux et enveloppant du ventre, centre de nos émotions.",

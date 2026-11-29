@@ -10,7 +10,7 @@ massages-du-monde.html         Massages du monde (cartes générées depuis data
 reflexologie.html              Réflexologie
 formations.html                Formations (cartes générées depuis data/formations.js)
 a-propos.html                  À propos
-salon-domicile-contact.html    Salon & domicile / Contact (carte Google Maps, chargée au clic)
+cabinet-domicile-contact.html  Cabinet & domicile / Contact (carte Google Maps, chargée au clic)
 faq.html                       Questions fréquentes
 mentions-legales.html          Mentions légales
 politique-confidentialite.html Politique de confidentialité
@@ -50,7 +50,7 @@ La **réflexologie plantaire** a sa propre grille (`TARIFS_REFLEXOLOGIE`, une se
 ⚠️ Pour le référencement Google, les prix sont aussi écrits en dur à deux autres endroits. Pensez à les modifier :
 
 - le texte de secours dans les pages : faites un Rechercher `60 €` / `80 €` dans les fichiers `.html` ;
-- les données structurées : bloc `<script type="application/ld+json">` en haut de `index.html` et de `salon-domicile-contact.html` (lignes `"price": "60"`, `"priceRange"`), ainsi que les réponses de la FAQ (`faq.html`).
+- les données structurées : bloc `<script type="application/ld+json">` en haut de `index.html` et de `cabinet-domicile-contact.html` (lignes `"price": "60"`, `"priceRange"`), ainsi que les réponses de la FAQ (`faq.html`).
 
 ## 3. Modifier la liste des massages
 

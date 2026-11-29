@@ -226,7 +226,7 @@
     bouton.addEventListener("click", function () {
       var iframe = document.createElement("iframe");
       iframe.src = ecran.getAttribute("data-gmaps");
-      iframe.title = "Carte Google Maps : salon d'Isabelle Di Nunzio à Les Mages";
+      iframe.title = "Carte Google Maps : cabinet d'Isabelle Di Nunzio à Les Mages";
       iframe.loading = "lazy";
       iframe.referrerPolicy = "no-referrer-when-downgrade";
       iframe.setAttribute("allowfullscreen", "");

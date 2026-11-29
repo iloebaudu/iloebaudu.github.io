@@ -235,7 +235,7 @@ a:hover { color: var(--c-chocolat); }
 .site-nav a.btn { display: flex; color: #fff; padding: .8rem 1.5rem; border-bottom: 0; }
 .header-appel { display: none; }
 
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   .nav-toggle { display: none; }
   .site-nav, .site-nav.est-ouvert {
     display: block; position: static; background: none; box-shadow: none; padding: 0; border: 0;
@@ -459,7 +459,7 @@ a:hover { color: var(--c-chocolat); }
 .pratique { text-align: left; }
 .pratique .carte__media { aspect-ratio: 4 / 3; }
 
-/* Bandeau « au salon ou à domicile » */
+/* Bandeau « au cabinet ou à domicile » */
 .lieux { display: grid; gap: 1.25rem; }
 @media (min-width: 760px) { .lieux { grid-template-columns: 1fr 1fr; } }
 .lieu {

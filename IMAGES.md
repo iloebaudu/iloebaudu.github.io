@@ -13,7 +13,7 @@ Chaque photo existe en **deux tailles** dans `images/` :
 2. Donnez-leur **exactement le même nom** que la photo à remplacer, puis écrasez les anciens fichiers dans `images/`.
 3. Si le sujet de la photo change, mettez à jour son texte alternatif (`alt="…"`) dans les pages HTML. Pour les cartes des massages et des formations, ce texte se trouve dans `data/massages.js` et `data/formations.js` (champ `imageAlt`).
 
-Gardez de préférence le même format (paysage 3:2). La photo du salon (`salon-ambiance-bougies`) est en portrait.
+Gardez de préférence le même format (paysage 3:2). La photo du cabinet (`cabinet-espace-lumineux`) est au même format paysage.
 
 ## Liste des photos
 
@@ -40,7 +40,7 @@ Gardez de préférence le même format (paysage 3:2). La photo du salon (`salon-
 | `portrait-isabelle` | À propos, portrait |
 | `monoi-tiare-nacre` | À propos, « Mon lien avec Tahiti » ; Massages, carte Taurumi |
 | `galerie-*` (12 photos) | À propos, galerie « Quelques moments partagés » |
-| `salon-espace-lumineux` | Salon & domicile, bloc « Au salon » |
+| `cabinet-espace-lumineux` | Cabinet & domicile, bloc « Au cabinet » |
 | `relaxation-aquatique-jardin` | Accueil, bloc « La relaxation aquatique » |
 | `relaxation-aquatique-interieur` | Massages, carte « Relaxation aquatique » |
 
@@ -53,7 +53,7 @@ Ces photos sont encore provisoires. Lien source : `https://unsplash.com/photos/<
 | `formation-gestes-bras` | Massages (massage du ventre) | Mains, pressions douces | `photo-1611073615830-9f76902c10fe` | **Photo d'un massage du ventre** |
 | `reflexologie-pieds-fleurs` | Accueil, Réflexologie, Massages | Pieds dans une vasque fleurie | `photo-1519415510236-718bdfcd89c8` | Photo d'une séance de réflexologie |
 | `lomi-lomi-hawaii-kauai` | Massages (Lomi-lomi) | Côte de Kauai, Hawaï | `photo-1598135753163-6167c1a1ad65` | Photo d'un Lomi-lomi (ou garder) |
-| `domicile-salon-lumineux` | Salon & domicile, bloc « À domicile » | Salon lumineux | `photo-1613545325268-9265e1609167` | Table installée à domicile |
+| `domicile-piece-lumineuse` | Cabinet & domicile, bloc « À domicile » | Pièce de vie lumineuse | `photo-1613545325268-9265e1609167` | Table installée à domicile |
 
 ### Cadrage
 

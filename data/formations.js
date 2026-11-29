@@ -27,7 +27,7 @@ window.FORMATIONS = [
     dates: "À venir",                                 // dates des prochaines sessions : à compléter
     duree: "4 jours",
     prix: "840 €",
-    lieu: "Salon – Les Mages",
+    lieu: "Cabinet – Les Mages",
     public: "Tous niveaux, aucun prérequis",
     financement: "Tarifs adaptés pour les autofinancements"
   },
@@ -42,7 +42,7 @@ window.FORMATIONS = [
     dates: "À venir",                                 // dates des prochaines sessions : à compléter
     duree: "3 jours",
     prix: "630 €",
-    lieu: "Salon – Les Mages",
+    lieu: "Cabinet – Les Mages",
     public: "Tous niveaux",
     financement: "Tarifs adaptés pour les autofinancements"
   },
@@ -58,7 +58,7 @@ window.FORMATIONS = [
     dates: "À venir",                                 // dates des prochaines sessions : à compléter
     duree: "3 jours",
     prix: "630 €",
-    lieu: "Salon – Les Mages",
+    lieu: "Cabinet – Les Mages",
     public: "Débutant·es",
     financement: "Tarifs adaptés pour les autofinancements"
   },
@@ -74,7 +74,7 @@ window.FORMATIONS = [
     dates: "À venir",                                 // dates des prochaines sessions : à compléter
     duree: "3 jours",
     prix: "630 €",
-    lieu: "Salon – Les Mages",
+    lieu: "Cabinet – Les Mages",
     public: "Personnes pratiquant déjà le massage",
     financement: "Tarifs adaptés pour les autofinancements"
   },
@@ -89,7 +89,7 @@ window.FORMATIONS = [
     dates: "À venir",                                 // dates des prochaines sessions : à compléter
     duree: "4 jours",
     prix: "840 €",
-    lieu: "Salon – Les Mages",
+    lieu: "Cabinet – Les Mages",
     public: "Tous niveaux",
     financement: "Tarifs adaptés pour les autofinancements"
   },
@@ -104,7 +104,7 @@ window.FORMATIONS = [
     dates: "À venir",                                 // dates des prochaines sessions : à compléter
     duree: "4 jours",
     prix: "840 €",
-    lieu: "Salon – Les Mages",
+    lieu: "Cabinet – Les Mages",
     public: "Tous niveaux",
     financement: "Tarifs adaptés pour les autofinancements"
   }

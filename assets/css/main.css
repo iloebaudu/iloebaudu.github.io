@@ -4806,3 +4806,73 @@ input, select, textarea {
 		background-color: #ffffff;
 		border: 1px solid #e2e2e2;
 	}
+
+/* --- 4. Sélecteur de langue (FR / EN / ES) --- */
+
+	#nav ul.langs {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		list-style: none;
+		margin: 0;
+		padding: 0 0.75rem;
+		border-left: solid 2px rgba(255, 255, 255, 0.35);
+		font-family: "Source Sans Pro", Helvetica, sans-serif;
+		font-weight: 900;
+		letter-spacing: 0.075em;
+	}
+
+		#nav ul.langs li {
+			padding: 0;
+		}
+
+		#nav ul.langs li a {
+			display: block;
+			padding: 0 0.5rem;
+			font-size: 0.8rem;
+			color: rgba(255, 255, 255, 0.7);
+			border-bottom: 0;
+		}
+
+			#nav ul.langs li a:hover {
+				color: #ffffff !important;
+			}
+
+		#nav ul.langs li.active a {
+			color: #ffffff;
+			text-decoration: underline;
+			text-decoration-color: #2b6cb0;
+			text-decoration-thickness: 3px;
+			text-underline-offset: 6px;
+		}
+
+	#navPanel ul.langs {
+		display: flex;
+		gap: 0.5rem;
+		list-style: none;
+		margin: 1rem 0 1.5rem 0;
+		padding: 0;
+		border-top: solid 2px #eeeeee;
+		padding-top: 1rem;
+	}
+
+		#navPanel ul.langs li {
+			padding: 0;
+		}
+
+		#navPanel ul.langs li a {
+			display: block;
+			padding: 0.4rem 0.9rem;
+			border: solid 2px #e2e2e2;
+			border-radius: 4px;
+			font-weight: 900;
+			font-size: 0.8rem;
+			letter-spacing: 0.075em;
+			color: #212931;
+		}
+
+		#navPanel ul.langs li.active a {
+			background: #132a45;
+			border-color: #132a45;
+			color: #ffffff;
+		}

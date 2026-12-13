@@ -4799,3 +4799,10 @@ input, select, textarea {
 		font-size: 0.9rem;
 		text-align: center;
 	}
+
+	/* Documents du portfolio (tableaux, affiches, graphiques) : montrés en entier */
+	#main .image.fit.doc img {
+		object-fit: contain;
+		background-color: #ffffff;
+		border: 1px solid #e2e2e2;
+	}

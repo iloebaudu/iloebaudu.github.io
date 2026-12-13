@@ -4806,16 +4806,3 @@ input, select, textarea {
 		background-color: #ffffff;
 		border: 1px solid #e2e2e2;
 	}
-
-/* --- 4. Crédits des images libres de droits --- */
-
-	#main p.credit {
-		margin: -1.5rem 0 2rem 0;
-		font-size: 0.7rem;
-		color: #8a9199;
-		text-align: center;
-	}
-
-		#main p.credit a {
-			color: inherit;
-		}

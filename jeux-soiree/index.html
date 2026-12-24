@@ -165,6 +165,39 @@ ol.order li::marker{color:var(--c)}
 .qsj .qz{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:calc(env(safe-area-inset-left) + 10px);z-index:2}
 .qsj .pz{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:calc(env(safe-area-inset-right) + 10px);z-index:2}
 .qsj.ok{background:#0f6b45}.qsj.ko{background:#8a5200}
+/* Étape 4 */
+.spec{position:relative;height:64px;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#3dd9ff33,#9b5cff33,#ff3d7f33);border:2px solid var(--line)}
+.spec .band{position:absolute;top:0;bottom:0}
+.spec .b2{background:#ffc53d}.spec .b3{background:#ff8a3d}.spec .b4{background:#ff3d7f}
+.spec .needle{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 12px #000a}
+.spec-l{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:15px;margin-top:8px}
+.spec-l span:last-child{text-align:right}
+.range{width:100%;height:56px;margin:14px 0;accent-color:var(--c,#ff3d7f)}
+.big-num{font-size:30px;text-align:center;font-weight:800}
+.hint-big{text-align:center;font-size:26px;font-weight:900;padding:14px;border-radius:16px;margin:12px 0 4px;animation:pop .2s}
+.hint-big.up{background:#2ee59d22;color:#2ee59d}.hint-big.down{background:#ff546822;color:#ff8a8a}
+.vf{text-align:center;font-size:64px;font-weight:900;letter-spacing:2px;animation:pop .25s;margin:8px 0}
+.vf.v{color:#2ee59d}.vf.f{color:#ff5468}
+.playcard{position:relative;margin:6px auto;width:170px;height:240px;border-radius:18px;background:#fff;color:#111;box-shadow:0 14px 40px -12px #000;animation:pop .25s;display:flex;align-items:center;justify-content:center}
+.playcard.red{color:#e0203c}
+.playcard .pc-big{font-size:86px;font-weight:900}
+.playcard .pc-c{position:absolute;top:10px;left:12px;font-size:24px;font-weight:800}
+.playcard .pc-b{top:auto;left:auto;bottom:10px;right:12px;transform:rotate(180deg)}
+.wheel-wrap{position:relative;width:min(340px,86vw);aspect-ratio:1;margin:34px auto 18px}
+.wheel{width:100%;height:100%;border-radius:50%;border:6px solid #fff;box-shadow:0 10px 40px -10px #000;transition:transform 3.2s cubic-bezier(.15,.8,.2,1);position:relative}
+.wheel .wl{position:absolute;left:50%;top:0;height:50%;width:0;transform-origin:50% 100%}
+.wheel .wl span{position:absolute;top:14%;left:-18px;width:36px;text-align:center;font-size:30px}
+.wheel-ptr{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:34px;z-index:2;color:#fff;text-shadow:0 2px 6px #000}
+.wheel-hub{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #0003}
+.fingers-wrap{position:relative;flex:1;display:flex;min-height:62vh}
+.fingers{position:absolute;inset:0;border-radius:24px;background:#ffffff08;border:2px dashed var(--line);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+.fingers.arm{animation:armp .4s infinite alternate}
+@keyframes armp{to{background:#ffffff1a}}
+.finger{position:absolute;width:96px;height:96px;margin:-48px;border-radius:50%;border:6px solid var(--fc);background:color-mix(in srgb,var(--fc) 35%,transparent);transition:transform .3s,opacity .3s;pointer-events:none;animation:pop .15s}
+.finger.win{transform:scale(1.5);background:var(--fc);box-shadow:0 0 40px var(--fc)}
+.finger.lose{opacity:.15;transform:scale(.7)}
+.f-msg{margin:auto;text-align:center;display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:1}
+.f-res{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;background:var(--panel,#1c1630);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;text-align:center;animation:pop .2s}
 </style>
 </head>
 <body>
@@ -544,9 +577,9 @@ CONTENT.quisuisje = {
     "Lampe de poche","Réveil","Ciseaux","Bouilloire","Cintre","Passoire","Sèche-cheveux","Brouette","Trottinette","Appareil photo",
     "Casque audio","Coussin","Bougie","Miroir","Fer à repasser","Taille-crayon","Clé USB","Ballon de baudruche","Sablier","Boussole",
     "Râteau","Poêle","Mixeur","Fourchette","Hamac","Moulin à poivre","Pince à linge","Tabouret"],
-  "Films et séries": ["Titanic","Le Roi Lion","Star Wars","Harry Potter","Friends","Game of Thrones","Stranger Things","La Casa de Papel","Squid Game","Les Simpson",
+  "Films et séries": ["Titanic","Le Roi Lion","Star Wars","Les Tuche","Friends","Game of Thrones","Stranger Things","La Casa de Papel","Squid Game","Les Simpson",
     "Bienvenue chez les Ch'tis","Intouchables","Astérix et Obélix : Mission Cléopâtre","Le Seigneur des anneaux","Avatar","Jurassic Park","Retour vers le futur","Matrix","Pirates des Caraïbes","La Reine des neiges",
-    "Toy Story","Le Monde de Nemo","Shrek","Kaamelott","Lupin","Breaking Bad","The Office","Les Bronzés","Le Dîner de cons","OSS 117",
+    "Toy Story","Le Monde de Nemo","Plus belle la vie","Kaamelott","Lupin","Breaking Bad","The Office","Les Bronzés","Le Dîner de cons","OSS 117",
     "Fast and Furious","Mamma Mia!","Grease","Les Visiteurs","La La Land","Ratatouille","Wednesday","Dix pour cent"]
 };
 
@@ -744,6 +777,250 @@ Object.assign(CONTENT.hot, {
       "Ton accessoire coquin idéal ?","Le pire endroit pour faire l'amour ?","Ce que tu aimerais essayer une fois ?","Ta musique pour une nuit torride ?","Le compliment coquin qui marche sur toi ?"]
   }
 });
+
+/* ---------- WAVELENGTH : axes [pôle gauche, pôle droit] ---------- */
+CONTENT.wavelength = [
+  ["Froid","Chaud"],["Nul","Génial"],["Inutile","Indispensable"],["Facile","Difficile"],["Ringard","Stylé"],
+  ["Calme","Bruyant"],["Pas cher","Hors de prix"],["Sain","Mauvais pour la santé"],["Moche","Magnifique"],["Triste","Joyeux"],
+  ["Sous-coté","Surcoté"],["Lent","Rapide"],["Petit","Énorme"],["Doux","Piquant"],["Rare","Courant"],
+  ["Romantique","Pas romantique du tout"],["Film pour enfants","Film pour adultes"],["Activité de soirée nulle","Activité de soirée géniale"],["Talent inutile","Talent utile"],["Odeur horrible","Odeur divine"],
+  ["Plat de cantine","Plat gastronomique"],["Animal mignon","Animal effrayant"],["Métier ennuyeux","Métier passionnant"],["Cadeau nul","Cadeau parfait"],["Sport tranquille","Sport extrême"],
+  ["Hygiène douteuse","Hygiène irréprochable"],["Mauvaise idée","Excellente idée"],["Personne détestée","Personne adorée"],["Facile à dessiner","Impossible à dessiner"],["Démodé","Tendance"],
+  ["Vrai fruit","Faux fruit"],["Mot doux","Gros mot"],["Bruit agréable","Bruit insupportable"],["Superpouvoir nul","Superpouvoir incroyable"],["Normal","Bizarre"],
+  ["Matin","Soir"],["Introverti","Extraverti"],["Pas grave","Impardonnable"],["Nourriture de survie","Nourriture de luxe"],["Chanson à oublier","Chanson culte"],
+  ["Destination de vacances nulle","Destination de rêve"],["Fragile","Indestructible"],["Bon pour un premier date","Catastrophique pour un premier date"],["Personnage gentil","Personnage méchant"],["Peu connu","Mondialement connu"],
+  ["Sucré","Salé"],["Héros","Anti-héros"],["Mauvaise excuse","Excuse imparable"],["Snack de soirée nul","Snack de soirée parfait"],["Pas sexy","Très sexy"],
+  ["Prénom ringard","Prénom stylé"],["Ville où vivre : non merci","Ville de rêve"],["Habitude de vieux","Habitude de jeune"],["Accessoire inutile","Accessoire vital"]
+];
+
+/* ---------- PLUS OU MOINS : [question, réponse, unité] ---------- */
+CONTENT.plusmoins = [
+  ["Quelle est la hauteur de la tour Eiffel, antennes comprises ?",330,"mètres"],
+  ["En quelle année a eu lieu la prise de la Bastille ?",1789,"année"],
+  ["Combien d'os compte le squelette d'un adulte ?",206,"os"],
+  ["Combien de pays font partie de l'Union européenne ?",27,"pays"],
+  ["Quelle est l'altitude du mont Blanc ?",4806,"mètres"],
+  ["Combien la France compte-t-elle de départements, outre-mer compris ?",101,"départements"],
+  ["En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?",1969,"année"],
+  ["Combien de touches compte un piano classique ?",88,"touches"],
+  ["Quelle est la distance moyenne entre la Terre et la Lune ?",384400,"km"],
+  ["Combien de cases compte un échiquier ?",64,"cases"],
+  ["En quelle année le mur de Berlin est-il tombé ?",1989,"année"],
+  ["Combien de dents a un adulte, dents de sagesse comprises ?",32,"dents"],
+  ["Combien de cœurs a une pieuvre ?",3,"cœurs"],
+  ["Quelle est la vitesse de la lumière dans le vide ?",299792,"km par seconde"],
+  ["En quelle année Facebook a-t-il été créé ?",2004,"année"],
+  ["Combien de symphonies Beethoven a-t-il composées ?",9,"symphonies"],
+  ["Quelle est la hauteur de la statue de la Liberté, socle compris ?",93,"mètres"],
+  ["En quelle année est sorti le premier iPhone ?",2007,"année"],
+  ["Combien de cartes compte un jeu de tarot ?",78,"cartes"],
+  ["Combien de minutes y a-t-il dans une semaine ?",10080,"minutes"],
+  ["Combien de mois dure la gestation d'un éléphant ?",22,"mois"],
+  ["En quelle année a eu lieu la première Coupe du monde de football ?",1930,"année"],
+  ["Combien d'étoiles compte le drapeau des États-Unis ?",50,"étoiles"],
+  ["Combien de pays compte le continent africain ?",54,"pays"],
+  ["Quelle est l'altitude de l'Everest ?",8849,"mètres"],
+  ["Combien de mètres fait un marathon ?",42195,"mètres"],
+  ["Combien d'épisodes compte la série Friends ?",236,"épisodes"],
+  ["Combien de lettres compte l'alphabet grec ?",24,"lettres"],
+  ["En quelle année avant J.-C. Rome aurait-elle été fondée, selon la légende ?",753,"année"],
+  ["Quelle est la circonférence de la Terre à l'équateur ?",40075,"km"],
+  ["Combien de stations compte la ligne 1 du métro parisien ?",25,"stations"],
+  ["À quel âge est morte Jeanne Calment, doyenne de l'humanité ?",122,"ans"],
+  ["En quelle année la peine de mort a-t-elle été abolie en France ?",1981,"année"],
+  ["Combien de litres de sang contient en moyenne le corps d'un adulte ?",5,"litres"],
+  ["Combien de Tours de France Bernard Hinault a-t-il gagnés ?",5,"victoires"],
+  ["En quelle année les pièces et billets en euros sont-ils arrivés dans nos poches ?",2002,"année"],
+  ["Quelle est la hauteur de la Burj Khalifa à Dubaï ?",828,"mètres"],
+  ["Combien la Suisse a-t-elle de langues nationales ?",4,"langues"],
+  ["Combien de chromosomes possède une cellule humaine ?",46,"chromosomes"],
+  ["Combien de pays sont membres de l'ONU ?",193,"pays"],
+  ["En quelle année est né Napoléon Bonaparte ?",1769,"année"],
+  ["Combien de syllabes (pieds) compte un alexandrin ?",12,"syllabes"],
+  ["Combien d'années a réellement duré la guerre de Cent Ans ?",116,"ans"],
+  ["En quelle année est sorti le film Titanic ?",1997,"année"],
+  ["Combien de cases compte une grille de sudoku classique ?",81,"cases"],
+  ["Combien de mètres fait un tour de piste d'athlétisme ?",400,"mètres"],
+  ["Quelle est la profondeur maximale de la fosse des Mariannes ?",10994,"mètres"],
+  ["Combien de pièces y a-t-il sur un échiquier en début de partie ?",32,"pièces"],
+  ["En quelle année la tour Eiffel a-t-elle été inaugurée ?",1889,"année"],
+  ["Combien d'albums officiels compte la série Tintin ?",24,"albums"],
+  ["Combien de pays le Danube traverse-t-il ?",10,"pays"],
+  ["En quelle année a eu lieu le premier Tour de France ?",1903,"année"],
+  ["Combien de lettres compte le mot « anticonstitutionnellement » ?",25,"lettres"],
+  ["Combien de secondes y a-t-il dans une journée ?",86400,"secondes"],
+  ["Combien de députés siègent à l'Assemblée nationale ?",577,"députés"],
+  ["Combien de sénateurs siègent au Sénat ?",348,"sénateurs"],
+  ["En quelle année a eu lieu la révolution russe ?",1917,"année"],
+  ["Combien de zéros compte un milliard ?",9,"zéros"],
+  ["Combien de pays utilisent l'euro comme monnaie officielle dans l'UE ?",20,"pays"],
+  ["Combien de cases compte le plateau du Monopoly ?",40,"cases"],
+  ["Combien d'heures y a-t-il dans une année non bissextile ?",8760,"heures"],
+  ["Combien de pays compte l'Amérique du Sud ?",12,"pays"],
+  ["Combien de saisons compte la série Game of Thrones ?",8,"saisons"],
+  ["Combien de joueurs une équipe de volley a-t-elle sur le terrain ?",6,"joueurs"],
+  ["Combien de fois l'équipe de France masculine a-t-elle gagné la Coupe du monde de football ?",2,"fois"],
+  ["En quelle année Christophe Colomb a-t-il atteint l'Amérique ?",1492,"année"],
+  ["Combien de jours dure une année sur Mars ?",687,"jours terrestres"],
+  ["Combien de kilomètres mesure la Grande Muraille de Chine, toutes sections comprises ?",21196,"km"],
+  ["Combien de planètes compte le système solaire ?",8,"planètes"],
+  ["Combien de pattes a un insecte ?",6,"pattes"],
+  ["En quelle année est sortie la première PlayStation en Europe ?",1995,"année"],
+  ["Combien de vertèbres compte la colonne vertébrale humaine ?",33,"vertèbres"],
+  ["Combien de jours a duré le premier confinement en France en 2020 ?",55,"jours"],
+  ["Combien de kilomètres sépare Paris de New York à vol d'oiseau ?",5837,"km"],
+  ["Combien de fois la France a-t-elle gagné l'Eurovision ?",5,"victoires"],
+  ["En quelle année Jacques Chirac a-t-il été élu président pour la première fois ?",1995,"année"],
+  ["Combien de mètres mesure un terrain de football de Coupe du monde en longueur ?",105,"mètres"],
+  ["Combien d'États compte les États-Unis ?",50,"États"],
+  ["Combien de joueurs compte une équipe de rugby à XV sur le terrain, remplaçants exclus ?",15,"joueurs"],
+  ["En quelle année Harry Potter à l'école des sorciers est-il paru en France ?",1998,"année"],
+  ["Combien de couleurs a le drapeau de l'Afrique du Sud ?",6,"couleurs"],
+  ["Combien de faces a un dé de jeu de rôle « D20 » ?",20,"faces"]
+];
+
+/* ---------- VRAI OU FAUX : [affirmation, vrai ?, explication] ---------- */
+CONTENT.vraifaux = [
+  ["La Grande Muraille de Chine est visible à l'œil nu depuis la Lune.",false,"Elle est bien trop étroite : même depuis l'orbite basse, on la distingue à peine."],
+  ["Les poissons rouges ont une mémoire de 3 secondes.",false,"Ils peuvent retenir des informations pendant plusieurs mois."],
+  ["Le cœur d'une crevette se trouve dans sa tête.",true,"Il est situé dans le céphalothorax, la partie avant qui réunit tête et thorax."],
+  ["La foudre ne frappe jamais deux fois au même endroit.",false,"L'Empire State Building est touché des dizaines de fois par an."],
+  ["Napoléon était particulièrement petit.",false,"Il mesurait environ 1,69 m, la taille moyenne de l'époque. La légende vient de la propagande anglaise."],
+  ["Les autruches enfouissent leur tête dans le sable quand elles ont peur.",false,"Elles s'allongent au sol ou s'enfuient, très vite."],
+  ["Le miel ne se périme pratiquement jamais.",true,"On a retrouvé du miel encore comestible dans des tombes égyptiennes."],
+  ["Les bananes sont des baies.",true,"Botaniquement, oui ! Contrairement aux fraises."],
+  ["Les fraises sont des baies.",false,"Ce sont des « faux-fruits » : les vrais fruits sont les petits grains sur la peau."],
+  ["Les chauves-souris sont aveugles.",false,"Elles voient, et beaucoup utilisent en plus l'écholocation."],
+  ["La tour Eiffel peut grandir de plus de 10 cm en été.",true,"Le métal se dilate avec la chaleur : jusqu'à une quinzaine de centimètres."],
+  ["L'Australie est plus large que la Lune.",true,"Environ 4 000 km d'est en ouest, contre 3 474 km de diamètre pour la Lune."],
+  ["Les pieuvres ont trois cœurs.",true,"Deux pour les branchies, un pour le reste du corps."],
+  ["Notre sang est bleu dans les veines.",false,"Il est toujours rouge, plus foncé dans les veines. Le bleu est un effet de la peau."],
+  ["On n'utilise que 10 % de notre cerveau.",false,"Les imageries montrent que toutes les zones servent."],
+  ["Le Vatican est le plus petit pays du monde.",true,"0,44 km², soit moins que le bois de Boulogne."],
+  ["Les chats ne sentent pas le goût sucré.",true,"Il leur manque le récepteur du sucré."],
+  ["Une girafe a autant de vertèbres dans le cou qu'un humain.",true,"Sept, comme nous ! Elles sont juste beaucoup plus longues."],
+  ["Cléopâtre a vécu plus près de nous que de la construction de la pyramide de Khéops.",true,"Khéops : vers 2560 av. J.-C. Cléopâtre : vers 30 av. J.-C."],
+  ["Les hommes ont une côte de moins que les femmes.",false,"Tout le monde a 24 côtes, sauf rares exceptions."],
+  ["Le Sahara est le plus grand désert du monde.",false,"C'est l'Antarctique : un désert se définit par le peu de précipitations, pas par la chaleur."],
+  ["Les pingouins vivent au pôle Sud.",false,"Au pôle Sud, ce sont des manchots. Les pingouins vivent dans l'hémisphère Nord."],
+  ["Pluton est toujours considérée comme une planète.",false,"Elle est classée planète naine depuis 2006."],
+  ["Le croissant a été inventé en France.",false,"Il descend du kipferl autrichien, popularisé à Paris au XIXe siècle."],
+  ["Les ongles continuent de pousser après la mort.",false,"C'est la peau qui se rétracte en se déshydratant, ce qui donne cette illusion."],
+  ["Le Nutella a été inventé en Italie.",true,"Par la famille Ferrero, dans le Piémont."],
+  ["La couleur orange doit son nom au fruit.",true,"Le fruit est arrivé en Europe avant que la couleur ait un nom à elle."],
+  ["Un jour sur Vénus dure plus longtemps qu'une année vénusienne.",true,"Vénus tourne très lentement sur elle-même : 243 jours, contre 225 pour faire le tour du Soleil."],
+  ["Les koalas ont des empreintes digitales très proches des nôtres.",true,"Au point de pouvoir les confondre au microscope."],
+  ["Les humains et les dinosaures (hors oiseaux) ont cohabité.",false,"Plus de 60 millions d'années les séparent."],
+  ["Le français est langue officielle dans plus de 25 pays.",true,"Il l'est dans 29 pays."],
+  ["Le Mont-Saint-Michel se trouve en Bretagne.",false,"Il est en Normandie, juste à la frontière."],
+  ["Marseille est la plus ancienne ville de France.",true,"Fondée vers 600 av. J.-C. par des Grecs de Phocée."],
+  ["La tomate est un fruit.",true,"Botaniquement, oui, car elle contient les graines."],
+  ["Le chocolat est toxique pour les chiens.",true,"La théobromine qu'il contient peut être dangereuse pour eux."],
+  ["La Joconde n'a pas de sourcils visibles.",true,"Ni sourcils ni cils apparents. Ils ont peut-être disparu avec le temps."],
+  ["Le cri du canard ne fait pas d'écho.",false,"C'est une légende : son cri fait bien de l'écho."],
+  ["Les flamants roses sont roses à cause de ce qu'ils mangent.",true,"Les pigments des crevettes et algues qu'ils mangent les colorent."],
+  ["Une année sur Mars dure presque deux années terrestres.",true,"687 jours terrestres."],
+  ["La France est le pays qui a le plus de fuseaux horaires.",true,"12, grâce aux territoires d'outre-mer."],
+  ["Le Japon compte plus de 10 000 îles.",true,"Plus de 14 000 selon le dernier recensement officiel."],
+  ["Les dauphins dorment avec un œil ouvert.",true,"Une moitié du cerveau dort pendant que l'autre veille."],
+  ["Le mot « robot » vient du tchèque.",true,"De « robota », le travail forcé, inventé par l'écrivain Karel Čapek."],
+  ["Einstein était nul en maths à l'école.",false,"Il excellait en maths. C'est une légende tenace."],
+  ["Manger des carottes fait voir dans le noir.",false,"Rumeur lancée par les Britanniques pendant la Seconde Guerre mondiale pour cacher leurs radars."],
+  ["Il y a plus d'arbres sur Terre que d'étoiles dans la Voie lactée.",true,"Environ 3 000 milliards d'arbres, contre quelques centaines de milliards d'étoiles."],
+  ["La statue de la Liberté a été offerte par la France.",true,"Pour le centenaire de l'indépendance américaine, inaugurée en 1886."],
+  ["Les requins existaient avant les arbres.",true,"Les requins ont environ 450 millions d'années, les premiers arbres 380."],
+  ["Le cerveau ressent la douleur quand on le touche.",false,"Il n'a pas de récepteurs de la douleur : on opère parfois des patients éveillés."],
+  ["Le premier long-métrage d'animation de Disney est Blanche-Neige.",true,"Sorti en 1937."],
+  ["L'Everest est la plus haute montagne du système solaire.",false,"Olympus Mons, sur Mars, est presque trois fois plus haut."],
+  ["Les rats rient quand on les chatouille.",true,"Ils émettent des ultrasons qui ressemblent à des rires."],
+  ["L'anglais est la langue qui compte le plus de locuteurs natifs.",false,"C'est le mandarin, loin devant."],
+  ["La pizza hawaïenne a été inventée à Hawaï.",false,"Elle a été inventée au Canada, dans les années 1960."],
+  ["Un paresseux peut retenir sa respiration plus longtemps qu'un dauphin.",true,"Jusqu'à 40 minutes, contre une dizaine pour le dauphin."],
+  ["Le cœur humain bat environ 100 000 fois par jour.",true,"À 70 battements par minute, ça fait autour de 100 000."],
+  ["Le Monopoly a été inventé pour dénoncer les propriétaires abusifs.",true,"Son ancêtre, The Landlord's Game, critiquait la spéculation."],
+  ["Le Coca-Cola était vert à l'origine.",false,"Il a toujours été brun caramel."],
+  ["Les loutres se tiennent par la patte en dormant.",true,"Les loutres de mer le font pour ne pas dériver."],
+  ["Le Louvre est le musée le plus visité du monde.",true,"Près de 9 millions de visiteurs par an."],
+  ["Une abeille produit environ une cuillère à soupe de miel dans sa vie.",false,"Plutôt un douzième de cuillère à café !"],
+  ["L'œil d'une autruche est plus gros que son cerveau.",true,"Chaque œil fait environ 5 cm de diamètre."],
+  ["Les éléphants ont peur des souris.",false,"Rien ne le prouve : ils réagissent surtout aux mouvements brusques."],
+  ["L'Égypte est le pays qui compte le plus de pyramides.",false,"C'est le Soudan, avec plus de 200 pyramides."],
+  ["Les escargots ont des dents.",true,"Des milliers de minuscules dents sur une langue râpeuse."],
+  ["La guerre la plus courte de l'histoire a duré moins d'une heure.",true,"La guerre anglo-zanzibarite de 1896 a duré environ 40 minutes."],
+  ["Les cheveux et les ongles sont faits de la même protéine.",true,"La kératine."],
+  ["Les grenouilles boivent par la peau.",true,"Elles absorbent l'eau surtout par la peau du ventre."],
+  ["Le Soleil est jaune.",false,"Vu de l'espace, il est blanc. C'est l'atmosphère qui le fait paraître jaune."],
+  ["Le hamburger a été inventé en Allemagne.",false,"Il est né aux États-Unis, même si son nom vient du steak de Hambourg."],
+  ["La Corse est l'île la plus grande de la Méditerranée.",false,"C'est la Sicile, puis la Sardaigne, puis Chypre, puis la Corse."],
+  ["Le mot « bikini » vient d'un atoll où ont eu lieu des essais nucléaires.",true,"L'atoll de Bikini, dans les îles Marshall, en 1946."],
+  ["Le Canada a plus de lacs que tous les autres pays réunis.",true,"Il abrite plus de la moitié des lacs du monde."],
+  ["Les vaches ont un accent régional.",false,"C'est une rumeur popularisée par la presse, sans preuve scientifique solide."],
+  ["Le cœur d'une baleine bleue est aussi gros qu'une auto-tamponneuse.",true,"Il pèse environ 180 kg, la taille d'une auto-tamponneuse."],
+  ["Les gauchers vivent en moyenne beaucoup moins longtemps.",false,"Une vieille étude l'affirmait, mais elle a été démentie."],
+  ["Le premier nom de Google était BackRub.",true,"Le projet de Larry Page et Sergey Brin s'appelait ainsi en 1996."],
+  ["Il fait plus froid au pôle Nord qu'au pôle Sud.",false,"C'est l'inverse : l'Antarctique est un continent en altitude, bien plus froid."],
+  ["Le Rhône prend sa source en Suisse.",true,"Dans le glacier du Rhône, dans le Valais."],
+  ["Les poissons peuvent tousser.",true,"Ils ont un réflexe qui ressemble à une toux pour dégager leurs branchies."]
+];
+
+/* ---------- ROUE DES GAGES : gages Hot (jamais de contact imposé) ---------- */
+CONTENT.hot.roue = {
+  soft: [
+    "Fais ta meilleure imitation de drague de soirée à un objet de la pièce.",
+    "Raconte ton premier baiser en trois phrases.",
+    "Envoie un emoji 😏 à la dernière personne avec qui tu as flirté. Sans explication.",
+    "Fais un compliment charmeur à la personne de ton choix.",
+    "Montre la dernière photo de toi que tu as trouvée sexy.",
+    "Dis quel joueur ou quelle joueuse a le plus beau sourire ici.",
+    "Décris ton date idéal en 20 secondes.",
+    "Révèle le surnom le plus gênant qu'un ou une ex t'a donné.",
+    "Fais une déclaration d'amour très dramatique à ta boisson.",
+    "Lis à voix haute le dernier message un peu séducteur que tu as envoyé (ou passe).",
+    "Fais ton regard le plus séducteur à quelqu'un pendant 5 secondes sans rire.",
+    "Dis à quel personnage de série tu trouves le plus de charme.",
+    "Raconte le pire râteau que tu aies pris.",
+    "Mime une scène de film romantique avec un coussin.",
+    "Donne ta technique de drague secrète."
+  ],
+  spicy: [
+    "Raconte l'endroit le plus improbable où tu as embrassé quelqu'un.",
+    "Révèle ton plus gros fantasme… version soft.",
+    "Dis avec qui ici tu partirais sur une île déserte, et pourquoi.",
+    "Raconte ta pire expérience au lit, sans donner de nom.",
+    "Montre l'appli de rencontre que tu as utilisée en dernier (ou avoue que tu n'en as jamais eu).",
+    "Décris ton style de sous-vêtements préféré en trois mots.",
+    "Fais une danse sensuelle de 15 secondes, seul ou seule, sur la chanson de ton choix.",
+    "Dis la chose la plus osée que tu aies faite par message.",
+    "Révèle le nombre de personnes que tu as embrassées cette année.",
+    "Raconte un rêve un peu chaud dont tu te souviens.",
+    "Dis ce qui te fait craquer physiquement en premier chez quelqu'un.",
+    "Avoue la dernière fois que tu as menti sur ton expérience amoureuse.",
+    "Choisis une personne qui doit te faire un compliment sur ton physique.",
+    "Dis la chose la plus gênante qu'on t'ait dite pendant un moment intime.",
+    "Raconte ton plus long « plan » qui n'a jamais abouti à une relation."
+  ]
+};
+
+/* ---------- Compléments (étape 5) ---------- */
+CONTENT.quipourrait.push("rester coincé dans un ascenseur avec le sourire ?","se faire virer de son premier boulot ?","organiser un mariage en une semaine ?","oublier un enfant au supermarché ?","se lancer dans une carrière de rappeur ?",
+  "devenir accro à un jeu sur téléphone ?","se perdre dans le métro de Paris ?","tenir une conversation entière en anglais approximatif ?","finir dans les faits divers du journal local ?","vivre jusqu'à 100 ans ?",
+  "se faire refouler à l'entrée d'une soirée ?","adopter un accent après une semaine de vacances ?");
+CONTENT.paranoia.push("Qui ici a le plus de secrets ?","Qui ici répond le moins vite aux messages ?","Qui ici pourrait tomber amoureux d'un ou une collègue ?","Qui ici serait le plus nul pour garder une plante en vie ?","Qui ici a le plus de chances de finir à la télé ?",
+  "Qui ici serait le premier à abandonner une randonnée ?","Qui ici a le plus mauvais caractère le matin ?","Qui ici ment sur son âge ?","Qui ici aurait le plus de mal à vivre sans téléphone ?","Qui ici parle le plus de son ex ?",
+  "Qui ici serait capable de partir sans dire au revoir ?","Qui ici rit à ses propres blagues ?");
+CONTENT.quiarepondu.push("Le mot que tu prononces mal depuis toujours ?","Ton plus grand moment de solitude ?","Le dessin animé qui t'a traumatisé ?","Ce que tu ferais avec un million d'euros demain ?","Ton record de grasse matinée ?",
+  "L'excuse la plus nulle que tu as déjà donnée ?","Le personnage de fiction qui te ressemble le plus ?","Ton pire look d'ado ?","La chose que tu ne prêterais jamais ?","Le plat que tu rates à chaque fois ?",
+  "Ta pire honte en public ?","La règle de ta famille la plus bizarre ?");
+CONTENT.vraifaux.push(["Les huîtres peuvent changer de sexe.",true,"Beaucoup d'huîtres changent de sexe au cours de leur vie."],
+  ["Le château de Versailles comptait des toilettes dans chaque chambre.",false,"Il y en avait très peu : on utilisait surtout des chaises percées."],
+  ["Les fourmis ne dorment jamais.",false,"Elles font des centaines de micro-siestes par jour."],
+  ["Le kangourou ne peut pas reculer facilement.",true,"Sa queue et ses pattes arrière l'en empêchent : il avance surtout."],
+  ["La baguette de pain est inscrite au patrimoine immatériel de l'Unesco.",true,"Le savoir-faire de la baguette y est inscrit depuis 2022."],
+  ["Les humains brillent légèrement dans le noir.",true,"Notre corps émet une lumière infime, 1 000 fois trop faible pour nos yeux."],
+  ["La Tour de Pise penchait déjà pendant sa construction.",true,"Elle a commencé à pencher dès le XIIe siècle, à cause d'un sol trop mou."],
+  ["Les chiens voient uniquement en noir et blanc.",false,"Ils voient en couleurs, surtout les bleus et les jaunes."],
+  ["Le Pacifique est le plus grand océan du monde.",true,"Il couvre près d'un tiers de la surface de la Terre."],
+  ["Le chewing-gum avalé reste sept ans dans l'estomac.",false,"Il est évacué en quelques jours, comme le reste."]);
 </script>
 
 <!-- ================================================================
@@ -773,6 +1050,7 @@ const rand = n => Math.floor(Math.random() * n);
 const pick = a => a[rand(a.length)];
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const plural = (n, w, p) => n + ' ' + (n > 1 ? (p || w + 's') : w);
+const nameList = ns => ns.length < 2 ? ns.join('') : ns.slice(0, -1).join(', ') + ' et ' + ns[ns.length - 1];
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
   .replace(/^(le |la |les |l'|l’|un |une |des |du )/, '').replace(/[^a-z0-9]/g, '');
 
@@ -872,7 +1150,7 @@ function penaltyBlock(players, n, label) {
   return h('div', { class: 'pen' },
     label && h('p', h('b', label)),
     drink.length > 0 && h('p', '🍺 ', h('b', drink.map(p => p.name).join(', ')), ' : ', plural(n, 'gorgée'), ' à boire'),
-    gage.length > 0 && h('p', '🎭 ', h('b', gage.map(p => p.name).join(', ')), ' : gage → « ', Deck.draw('gages', pool('gages')), ' »'));
+    gage.length > 0 && h('p', '🎭 ', h('b', gage.map(p => p.name).join(', ')), ' : gage → « ', Deck.draw('gages', gagePool()), ' »'));
 }
 
 /* ---------- Calques : dialogues, toasts ---------- */
@@ -1874,7 +2152,7 @@ Object.assign(GAMES.mission, {
       const rank = M.players.slice().sort((a, b) => b.score - a.score), last = rank[rank.length - 1].score;
       run.players = M.players.map(mp => S.players.find(p => p.id === mp.id)).filter(Boolean);
       const top = rank.filter(mp => mp.score === rank[0].score);
-      finish(...resultHead('🏆', top.length > 1 ? 'Égalité : ' + top.map(mp => mp.name).join(' et ') + ' !' : rank[0].name + ' gagne !'),
+      finish(...resultHead('🏆', top.length > 3 ? 'Égalité entre ' + top.length + ' joueurs !' : top.length > 1 ? 'Égalité : ' + nameList(top.map(mp => mp.name)) + ' !' : rank[0].name + ' gagne !'),
         h('div', { class: 'list' }, rank.map((mp, i) => h('div', { class: 'li', style: 'align-items:flex-start' }, h('b', { style: 'width:26px' }, (i + 1) + '.'),
           h('span', { class: 'nm' }, mp.name, h('div', { class: 'mute', style: 'font-size:13px;font-weight:500' }, 'En cours : ' + mp.m.t)), h('b', mp.score + ' pts')))),
         penaltyBlock(rank.filter(mp => mp.score === last), 2, 'Pour la dernière place'));
@@ -1886,7 +2164,7 @@ Object.assign(GAMES.mission, {
    Outils des jeux d'ambiance : pénalités, compteur, paquet commun
    --------------------------------------------------------------- */
 const ALC = () => S.settings.alcohol;
-const winTitle = ps => ps.map(p => p.name).join(' et ') + (ps.length > 1 ? ' gagnent !' : ' gagne !');
+const winTitle = ps => ps.length > 3 ? 'Égalité entre ' + ps.length + ' joueurs !' : nameList(ps.map(p => p.name)) + (ps.length > 1 ? ' gagnent !' : ' gagne !');
 /* Texte de pénalité. many = pluriel, you = « tu » / impératif, vous = « vous », give = distribuer, who = joueur concerné */
 function penTxt(n, { many, you, vous, give, who } = {}) {
   n = Math.min(3, Math.max(1, +n || 1));
@@ -2163,8 +2441,8 @@ Object.assign(GAMES.quiarepondu, {
     }
     function end() {
       const best = Math.max(...hidden.values()), min = Math.min(...hidden.values());
-      finish(...resultHead('✍️', 'Plus grand mystère : ' + P.filter(p => hidden.get(p) === best).map(p => p.name).join(' et ')), ranking(),
-        penaltyBlock(P.filter(p => hidden.get(p) === min), 1, 'Les plus prévisibles'));
+      finish(...resultHead('✍️', best === min ? 'Égalité parfaite !' : (W => W.length > 3 ? 'Égalité entre ' + W.length + ' mystères !' : 'Plus grand mystère : ' + nameList(W))(P.filter(p => hidden.get(p) === best).map(p => p.name))), ranking(),
+        best > min && penaltyBlock(P.filter(p => hidden.get(p) === min), 1, 'Les plus prévisibles'));
     }
     roundStart();
   }
@@ -2395,6 +2673,360 @@ Object.assign(GAMES.cinqsec, {
     intro();
   }
 });
+
+/* ---------------------------------------------------------------
+   Gages : contenu + gages perso de la Roue (servent partout)
+   --------------------------------------------------------------- */
+const gagePool = () => CONTENT.gages.concat(S.custom.roue || []);
+const scoreList = (P, sc, unit = 'point') => h('div', { class: 'list' }, P.slice().sort((a, b) => sc.get(b) - sc.get(a))
+  .map(p => h('div', { class: 'li' }, h('span', { class: 'nm' }, p.name), h('b', plural(sc.get(p), unit)))));
+
+/* ---------------------------------------------------------------
+   17. WAVELENGTH
+   --------------------------------------------------------------- */
+const specBar = (axis, { target, needle } = {}) => {
+  const band = (w, cls) => target != null && h('div', { class: 'band ' + cls, style: 'left:' + Math.max(0, target - w) + '%;width:' + (Math.min(100, target + w) - Math.max(0, target - w)) + '%' });
+  const nd = needle != null && h('div', { class: 'needle', style: 'left:' + needle + '%' });
+  return h('div', h('div', { class: 'spec' }, band(14, 'b2'), band(9, 'b3'), band(4, 'b4'), nd),
+    h('div', { class: 'spec-l' }, h('span', '⬅ ' + axis[0]), h('span', axis[1] + ' ➡')));
+};
+Object.assign(GAMES.wavelength, {
+  rules: ['Deux équipes. Le devin voit en secret où se cache la cible sur l\'axe, puis donne un indice à voix haute (un mot, un nom, une idée).', 'Son équipe place le curseur ; l\'autre équipe parie « plus à gauche » ou « plus à droite » pour voler 1 point.', 'Pile dans le mille = 4 points, puis 3 et 2. La première équipe à atteindre l\'objectif gagne.'],
+  settings: () => [{ key: 'goal', label: 'Objectif', type: 'choice', def: 10, options: [7, 10, 15].map(v => ({ v, label: v + ' points' })) }],
+  custom: { label: 'Axes (deux extrêmes)', fields: ['Extrême gauche (ex : Froid)', 'Extrême droit (ex : Chaud)'] },
+  start(run) {
+    const sh = shuffle(run.players.slice());
+    const T = [{ name: 'Équipe Rose', color: '#ff6fa5', ps: sh.filter((_, i) => i % 2 === 0), pts: 0, k: 0 },
+      { name: 'Équipe Bleue', color: '#5c9bff', ps: sh.filter((_, i) => i % 2 === 1), pts: 0, k: 0 }];
+    let cur = 0;
+    const score = () => h('div', { class: 'row', style: 'justify-content:space-around;margin:4px 0 10px' },
+      T.map(t => h('div', { class: 'center' }, h('div', { style: 'color:' + t.color + ';font-weight:800' }, t.name), h('div', { style: 'font-size:28px;font-weight:900' }, t.pts))));
+    function intro() {
+      show(gview(score(), h('div', { class: 'list' }, T.map(t => h('div', { class: 'li' }, h('span', { class: 'nm', style: 'color:' + t.color }, t.name), h('span', { class: 'mute' }, t.ps.map(p => p.name).join(', '))))),
+        h('p', { class: 'center mute' }, 'Objectif : ' + run.opts.goal + ' points.'),
+        bottom(btn('C\'est parti ➜', turn, 'primary huge'))), 'game');
+    }
+    function turn() {
+      const t = T[cur], other = T[1 - cur], psy = t.ps[t.k++ % t.ps.length];
+      const axis = Deck.draw('wavelength', pool('wavelength')), target = 8 + rand(85);
+      passOne({ player: psy, reveal: () => h('div', { style: 'width:100%' }, h('div', { class: 'secret-lbl' }, 'La cible'), specBar(axis, { target }),
+        h('p', { class: 'mute' }, 'Trouve un indice qui tombe pile là. Ne montre rien !')) }, () => place(t, other, psy, axis, target));
+    }
+    function place(t, other, psy, axis, target) {
+      let v = 50;
+      const bar = h('div'), draw = () => bar.replaceChildren(specBar(axis, { needle: v }));
+      const range = h('input', { type: 'range', min: 0, max: 100, value: 50, class: 'range', 'aria-label': 'Curseur' });
+      range.addEventListener('input', () => { v = +range.value; draw(); });
+      draw();
+      show(gview(score(), h('p', { class: 'center' }, h('b', psy.name), ' donne son indice à voix haute.'),
+        h('p', { class: 'center mute' }, h('b', { style: 'color:' + t.color }, t.name), ' : placez le curseur.'), bar, range,
+        bottom(btn('Valider la position', () => bet(t, other, axis, target, v), 'primary huge'))), 'game');
+    }
+    function bet(t, other, axis, target, v) {
+      show(gview(score(), specBar(axis, { needle: v }),
+        h('p', { class: 'center' }, h('b', { style: 'color:' + other.color }, other.name), ' : la cible est plutôt…'),
+        bottom(h('div', { class: 'row' }, btn('⬅ À gauche', () => reveal(t, other, axis, target, v, 'L'), 'ghost'), btn('À droite ➡', () => reveal(t, other, axis, target, v, 'R'), 'ghost')))), 'game');
+    }
+    function reveal(t, other, axis, target, v, side) {
+      const d = Math.abs(target - v), pts = d <= 4 ? 4 : d <= 9 ? 3 : d <= 14 ? 2 : 0;
+      const steal = pts < 4 && ((side === 'L' && target < v) || (side === 'R' && target > v));
+      t.pts += pts; if (steal) other.pts += 1;
+      pts ? sfx('good') : sfx('bad'); vibe(pts ? 60 : [30, 40, 30]);
+      const done = T.find(x => x.pts >= run.opts.goal);
+      show(gview(h('div', { class: 'big-title' }, pts === 4 ? '🎯 Dans le mille !' : pts ? '+' + pts + ' points' : 'Raté !'),
+        specBar(axis, { target, needle: v }),
+        h('p', { class: 'center' }, h('b', { style: 'color:' + t.color }, t.name), ' marque ', plural(pts, 'point'), '.'),
+        h('p', { class: 'center' }, h('b', { style: 'color:' + other.color }, other.name), steal ? ' vole 1 point !' : pts === 4 ? ' ne peut rien voler.' : ' s\'est trompée de côté.'),
+        score(),
+        bottom(btn(done ? 'Voir les résultats 🏆' : 'Au tour de l\'' + other.name.replace('Équipe ', 'équipe ') + ' ➜', () => { if (done) return end(); cur = 1 - cur; turn(); }, 'primary huge'))), 'game');
+    }
+    function end() {
+      const w = T[0].pts === T[1].pts ? null : T[0].pts > T[1].pts ? T[0] : T[1];
+      finish(...resultHead('🏆', w ? w.name + ' gagne !' : 'Égalité !', T.map(t => t.name + ' : ' + t.pts).join(' · ')),
+        w && penaltyBlock(T.find(t => t !== w).ps, 2, 'Pour l\'équipe perdante'));
+    }
+    intro();
+  }
+});
+
+/* ---------------------------------------------------------------
+   18. PLUS OU MOINS
+   --------------------------------------------------------------- */
+const nf = n => Number(n).toLocaleString('fr-FR');
+Object.assign(GAMES.plusmoins, {
+  rules: ['Une question dont la réponse est un nombre. Chacun son tour, propose un chiffre.', 'Le téléphone répond « C\'est plus » ou « C\'est moins » : servez-vous des essais des autres !', 'Celui qui trouve marque le point (à 2 % près pour les grands nombres). Sinon, le plus proche l\'emporte.'],
+  settings: () => [{ key: 'q', label: 'Questions', type: 'choice', def: 10, options: [5, 10, 15].map(v => ({ v, label: String(v) })) }],
+  custom: { label: 'Questions (réponse en chiffres)', fields: ['Question', 'Réponse (nombre)', 'Unité (ex : mètres)'] },
+  start(run) {
+    const P = run.players, sc = new Map(P.map(p => [p, 0])), N = run.opts.q;
+    const qs = () => CONTENT.plusmoins.concat((S.custom.plusmoins || []).map(c => [c[0], parseFloat(String(c[1]).replace(/\s/g, '').replace(',', '.')), c[2]]).filter(c => isFinite(c[1])));
+    let qi = 0;
+    function question() {
+      if (qi >= N) return end();
+      qi++;
+      const [q, ans, unit] = Deck.draw('plusmoins', qs());
+      const year = unit === 'année', F = v => year ? String(v) : nf(v), tol = !year && ans >= 1000 ? Math.round(ans * .02) : 0;
+      const tries = P.length === 1 ? 10 : Math.max(8, P.length * 2), hist = [];
+      let lo = null, hi = null, k = (qi - 1) % P.length;
+      const step = () => {
+        if (hist.length >= tries) return reveal(null);
+        const p = P[k++ % P.length];
+        const f = h('input', { class: 'field big-num', type: 'text', inputmode: 'decimal', placeholder: 'Ton chiffre', autocomplete: 'off' });
+        const go = () => {
+          const g = parseFloat(f.value.replace(/\s/g, '').replace(',', '.'));
+          if (!isFinite(g)) return toast('Entre un nombre');
+          const ok = Math.abs(g - ans) <= tol;
+          hist.push({ p, g, ok });
+          if (ok) return reveal(p);
+          if (g < ans) lo = lo == null ? g : Math.max(lo, g); else hi = hi == null ? g : Math.min(hi, g);
+          sfx('tick'); vibe(20); step();
+        };
+        f.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+        const last = hist[hist.length - 1];
+        show(gview(h('p', { class: 'mute center' }, 'Question ' + qi + ' / ' + N + ' · essai ' + (hist.length + 1) + ' / ' + tries),
+          h('div', { class: 'card', style: 'flex:none;min-height:120px' }, h('div', { class: 'card-q', style: 'font-size:clamp(20px,6vw,26px)' }, q), h('p', { class: 'mute', style: 'margin:6px 0 0' }, year ? 'Réponds par une année' : 'en ' + unit)),
+          last && h('div', { class: 'hint-big ' + (last.g < ans ? 'up' : 'down') }, (year ? last.g : nf(last.g)) + ' : ' + (last.g < ans ? 'C\'est plus ⬆️' : 'C\'est moins ⬇️')),
+          (lo != null || hi != null) && h('p', { class: 'center mute' }, lo != null && hi != null ? ['Entre ', h('b', F(lo)), ' et ', h('b', F(hi))] : lo != null ? ['Plus de ', h('b', F(lo))] : ['Moins de ', h('b', F(hi))]),
+          h('p', { class: 'center', style: 'font-weight:800;font-size:20px;margin-bottom:6px' }, 'À toi, ' + p.name), f,
+          bottom(btn('Proposer ➜', go, 'primary huge'))), 'game');
+        setTimeout(() => { try { f.focus(); } catch (e) {} }, 50);
+      };
+      const reveal = winner => {
+        let w = winner, close = false;
+        if (!w && hist.length && P.length > 1) { const best = hist.slice().sort((a, b) => Math.abs(a.g - ans) - Math.abs(b.g - ans))[0]; w = best.p; close = true; }
+        if (w) sc.set(w, sc.get(w) + 1);
+        winner ? (sfx('good'), vibe(80)) : sfx('end');
+        show(gview(h('div', { class: 'win' }, winner ? '🎯' : '📏'), h('p', { class: 'center mute' }, q),
+          h('div', { class: 'big-title' }, year ? String(ans) : nf(ans) + ' ' + unit),
+          h('p', { class: 'center' }, winner ? h('span', h('b', w.name), ' a trouvé ! ', P.length > 1 ? (w.name + ' ' + penTxt(2, { give: true }) + '.') : '') : w ? h('span', 'Personne n\'a trouvé. La réponse la plus proche : ', h('b', w.name), ' (+1 point).') : 'Personne n\'a trouvé.'),
+          P.length > 1 && scoreList(P, sc),
+          bottom(btn(qi >= N ? 'Résultats 🏆' : 'Question suivante ➜', question, 'primary huge'))), 'game');
+      };
+      step();
+    }
+    function end() {
+      const vals = [...sc.values()], max = Math.max(...vals), min = Math.min(...vals);
+      const W = P.filter(p => sc.get(p) === max);
+      finish(...resultHead('🏆', P.length === 1 ? max + ' / ' + N + ' trouvées' : winTitle(W)), scoreList(P, sc),
+        P.length > 1 && min < max && penaltyBlock(P.filter(p => sc.get(p) === min), 2, 'Dernière place'));
+    }
+    question();
+  }
+});
+
+/* ---------------------------------------------------------------
+   19. VRAI OU FAUX
+   --------------------------------------------------------------- */
+Object.assign(GAMES.vraifaux, {
+  rules: ['Une affirmation s\'affiche : vraie ou fausse ?', 'À 3, tout le monde lève le pouce (vrai) ou le baisse (faux). Seul, réponds avec les boutons.', 'Ceux qui se trompent prennent la pénalité.'],
+  settings: () => [{ key: 'q', label: 'Questions', type: 'choice', def: 20, options: [10, 20, 30].map(v => ({ v, label: String(v) })) }],
+  custom: { label: 'Affirmations (écris « V » ou « F » pour la réponse)', fields: ['Affirmation', 'V ou F', 'Explication'] },
+  start(run) {
+    const P = run.players, N = run.opts.q, solo = P.length === 1, tl = solo ? null : makeTally(P);
+    const qs = () => CONTENT.vraifaux.concat((S.custom.vraifaux || []).map(c => [c[0], /^v/i.test(c[1].trim()), c[2]]));
+    let i = 0, good = 0, n = 0, nextWater = 10 + rand(5);
+    function next() {
+      if (i >= N) return end();
+      n++;
+      if (!solo && ALC() && n >= nextWater) { nextWater = n + 10 + rand(5); return waterCard(next); }
+      i++;
+      const [s, truth, why] = Deck.draw('vraifaux', qs());
+      const reveal = pick => {
+        const ok = pick == null ? null : pick === truth;
+        if (ok) good++;
+        ok === false ? (sfx('bad'), vibe([30, 40, 30])) : sfx('good');
+        show(gview(h('p', { class: 'mute center' }, i + ' / ' + N),
+          h('div', { class: 'vf ' + (truth ? 'v' : 'f') }, truth ? 'VRAI' : 'FAUX'),
+          ok != null && h('p', { class: 'center', style: 'font-weight:800' }, ok ? '✅ Bien joué !' : '❌ Raté !'),
+          h('p', { class: 'center' }, s), h('p', { class: 'center mute' }, why),
+          !solo && h('p', { class: 'center', style: 'font-weight:800' }, 'Ceux qui se sont trompés ' + penTxt(1, { many: true }) + '.'),
+          !solo && soberNote(), tl && tl.node,
+          bottom(!solo && btn('🏁 Terminer', end, 'ghost sm'), btn(i >= N ? 'Résultats 🏆' : 'Suivante ➜', next, 'primary huge'))), 'game');
+      };
+      show(gview(h('p', { class: 'mute center' }, i + ' / ' + N), h('div', { class: 'card' }, h('div', { class: 'card-q' }, s)),
+        !solo && h('p', { class: 'center' }, '1, 2, 3… 👍 vrai ou 👎 faux ?'),
+        bottom(solo ? h('div', { class: 'row' }, btn('👎 Faux', () => reveal(false), 'bad'), btn('👍 Vrai', () => reveal(true), 'ok'))
+          : btn('Révéler la réponse', () => reveal(null), 'primary huge'))), 'game');
+    }
+    function end() {
+      if (!solo) return ambEnd(tl, plural(i, 'question') + '.');
+      finish(...resultHead(good >= i * .7 ? '🧠' : '🤷', good + ' / ' + i + ' bonnes réponses'));
+    }
+    next();
+  }
+});
+
+/* ---------------------------------------------------------------
+   20. LE ROI
+   --------------------------------------------------------------- */
+const ROI_RULES = {
+  A: ['🌊 Tout le monde', 'Tout le monde #b1. Santé !'],
+  2: ['👉 Toi', '{1}, désigne quelqu\'un qui #b2.'],
+  3: ['🙋 Moi', '{1}, #t2.'],
+  4: ['⬇️ Par terre', 'Tout le monde touche le sol ! Le dernier #b2.'],
+  5: ['👍 Le pouce', '{1} pose discrètement son pouce sur la table. Le dernier à l\'imiter #b2. Pouvoir valable jusqu\'au prochain 5.'],
+  6: ['☝️ Au ciel', 'Tout le monde lève la main ! Le dernier #b2.'],
+  7: ['🎵 Rimes', '{1} dit un mot, chacun son tour enchaîne une rime. Le premier qui sèche ou répète #b2.'],
+  8: ['🤝 Partenaire', '{1}, choisis un partenaire : jusqu\'au prochain 8, il prend les mêmes pénalités que toi.'],
+  9: ['📚 Catégorie', '{1} choisit une catégorie (marques de bière, pokémons…). Chacun son tour cite un élément : le premier qui sèche #b2.'],
+  10: ['🙈 Je n\'ai jamais', '{1} dit « Je n\'ai jamais… ». Ceux qui l\'ont fait #B1.'],
+  V: ['❓ Maître des questions', 'Jusqu\'au prochain valet, quiconque répond à une question de {1} #b1. Piège-les !'],
+  D: ['📜 Règle', '{1} invente une règle valable jusqu\'à la prochaine dame. Qui l\'oublie #b1.'],
+  R: ['👑 Le Roi', '']
+};
+Object.assign(GAMES.roi, {
+  rules: ['Chacun son tour, tire une carte : chaque valeur a sa règle (affichée à l\'écran).', 'Les trois premiers rois couronnent un roi ou une reine qu\'on doit appeler « Majesté » jusqu\'au roi suivant.', 'Celui qui tire le quatrième roi prend la grosse pénalité et la partie s\'arrête.'],
+  start(run) {
+    const P = run.players, suits = [['♠', 0], ['♥', 1], ['♦', 1], ['♣', 0]];
+    const deck = shuffle(['A', 2, 3, 4, 5, 6, 7, 8, 9, 10, 'V', 'D', 'R'].flatMap(r => suits.map(([s, red]) => ({ r, s, red }))));
+    let i = 0, kings = 0, nextWater = 12 + rand(5);
+    function draw() {
+      if (i >= deck.length) return end(null);
+      if (ALC() && i >= nextWater) { nextWater = i + 12 + rand(5); return waterCard(draw); }
+      const c = deck[i], p = P[i % P.length]; i++;
+      let [title, txt] = ROI_RULES[c.r];
+      if (c.r === 'R') {
+        kings++;
+        txt = kings < 4 ? '{1} devient ' + (kings === 1 ? 'le premier' : kings === 2 ? 'le deuxième' : 'le troisième') + ' souverain ! Jusqu\'au prochain roi, tout le monde l\'appelle « Majesté ». Qui oublie #b1.'
+          : 'Quatrième roi ! #1b3. Fin de la partie.';
+      }
+      const text = fillTokens(txt, p, null);
+      sfx(c.r === 'R' ? 'win' : 'tap'); vibe(c.r === 'R' ? [60, 40, 60] : 20);
+      show(gview(h('div', { class: 'row', style: 'justify-content:space-between' }, h('span', { class: 'mute' }, plural(deck.length - i, 'carte') + ' restante' + (deck.length - i > 1 ? 's' : '')), h('span', { class: 'mute' }, '👑 ' + kings + ' / 4')),
+        h('p', { class: 'center', style: 'font-size:20px;margin:6px 0' }, 'Carte de ', h('b', p.name)),
+        h('div', { class: 'playcard' + (c.red ? ' red' : '') }, h('span', { class: 'pc-c' }, c.r + c.s), h('span', { class: 'pc-big' }, c.r), h('span', { class: 'pc-c pc-b' }, c.r + c.s)),
+        h('h2', { class: 'center', style: 'margin:12px 0 4px' }, title), h('p', { class: 'center', style: 'font-size:19px' }, text),
+        soberNote(),
+        bottom(kings >= 4 ? btn('Résultats 🏁', () => end(p), 'primary huge') : btn('Carte suivante : ' + P[i % P.length].name + ' ➜', draw, 'primary huge'))), 'game');
+    }
+    function end(loser) {
+      finish(...resultHead('👑', loser ? 'Le quatrième roi est tombé !' : 'Plus de cartes !', loser ? loser.name + ' a tiré le dernier roi.' : 'Le paquet est vide.'),
+        loser && penaltyBlock([loser], 3, 'Grosse pénalité'));
+    }
+    draw();
+  }
+});
+
+/* ---------------------------------------------------------------
+   21. ROUE DES GAGES
+   --------------------------------------------------------------- */
+Object.assign(GAMES.roue, {
+  rules: ['Chacun son tour, lance la roue.', 'Elle désigne un gage, une pénalité, un joker… ou un gage Hot si le mode est activé.', 'Un gage Hot peut toujours être passé, sans pénalité.'],
+  custom: { label: 'Gages perso (ils servent aussi dans les autres jeux)', fields: ['Gage'] },
+  start(run) {
+    const P = run.players;
+    const segs = () => [
+      { ico: '🎭', lb: 'Gage', c: '#ff3dbb', k: 'gage' }, { ico: '🍺', lb: ALC() ? 'Gorgées' : 'Points', c: '#ffb23d', k: 'pen' },
+      { ico: '🎁', lb: 'Distribue', c: '#3dffb5', k: 'give' }, { ico: S.hot ? '🔥' : '🎭', lb: S.hot ? 'Hot' : 'Gage', c: S.hot ? '#ff4d4d' : '#c45cff', k: S.hot ? 'hot' : 'gage' },
+      { ico: '👥', lb: 'Tout le monde', c: '#5c9bff', k: 'all' }, { ico: '🛡️', lb: 'Joker', c: '#a8ff5c', k: 'joker' },
+      { ico: '👉', lb: 'Désigne', c: '#ff7a5c', k: 'point' }, { ico: '🎭', lb: 'Gage', c: '#3dd9ff', k: 'gage' }];
+    let turn = 0, rot = 0, spins = 0;
+    function screen(result) {
+      const p = P[turn % P.length], sg = segs();
+      const wheel = h('div', { class: 'wheel', style: 'transform:rotate(' + rot + 'deg);background:conic-gradient(' + sg.map((s, i) => s.c + ' ' + i * 45 + 'deg ' + (i + 1) * 45 + 'deg').join(',') + ')' },
+        sg.map((s, i) => h('div', { class: 'wl', style: 'transform:rotate(' + (i * 45 + 22.5) + 'deg)' }, h('span', s.ico))));
+      const go = btn('🎡 Lancer la roue', () => {
+        go.disabled = true; spins++;
+        const idx = rand(8), cur = ((rot % 360) + 360) % 360;
+        const want = (360 - (idx * 45 + 22.5) + (Math.random() * 30 - 15) + 360) % 360;
+        rot += 360 * 4 + ((want - cur + 360) % 360);
+        wheel.style.transform = 'rotate(' + rot + 'deg)';
+        let tk = 0; const iv = setInterval(() => { if (++tk > 22) return clearInterval(iv); sfx('tick'); }, 140);
+        run.cleanups.push(() => clearInterval(iv));
+        setTimeout(() => { if (RUN === run) outcome(p, sg[idx]); }, 3300);
+      }, 'primary huge');
+      show(gview(h('p', { class: 'center', style: 'font-size:20px;margin:0' }, 'Au tour de ', h('b', p.name)),
+        h('div', { class: 'wheel-wrap' }, h('div', { class: 'wheel-ptr' }, '▼'), wheel, h('div', { class: 'wheel-hub' })),
+        bottom(spins > 0 && btn('🏁 Terminer', () => ambEnd(null, plural(spins, 'tour') + ' de roue.'), 'ghost sm'), go)), 'game');
+    }
+    function outcome(p, s) {
+      let body, hot = false, again = null;
+      const gage = () => Deck.draw('gages', gagePool());
+      if (s.k === 'gage') body = [h('p', p.name + ', ton gage :'), h('div', { class: 'card-q' }, gage())];
+      if (s.k === 'hot') {
+        const pl = hotCards('roue'); hot = true;
+        body = [h('p', p.name + ', ton gage Hot :'), h('div', { class: 'card-q' }, Deck.draw('roueHot', pl.length ? pl : CONTENT.hot.roue.soft))];
+      }
+      if (s.k === 'pen') body = ALC() && p.sober ? [h('p', p.name + ' (sans alcool), ton gage :'), h('div', { class: 'card-q' }, gage())] : [h('div', { class: 'card-q' }, fillTokens('{1}, #t2.', p))];
+      if (s.k === 'give') body = [h('div', { class: 'card-q' }, fillTokens('{1}, #d2 à qui tu veux.', p))];
+      if (s.k === 'all') body = [h('div', { class: 'card-q' }, 'Tout le monde ' + penTxt(1) + ' !'), soberNote()];
+      if (s.k === 'joker') body = [h('div', { class: 'card-q' }, '🛡️ Joker !'), h('p', p.name + ' est tranquille… pour cette fois.')];
+      if (s.k === 'point') body = [h('p', p.name + ', désigne quelqu\'un qui doit faire ce gage :'), h('div', { class: 'card-q' }, gage())];
+      sfx(s.k === 'joker' ? 'win' : 'good'); vibe(60);
+      show(gview(h('div', { class: 'win' }, s.ico), h('div', { class: 'big-title' }, s.lb),
+        h('div', { class: 'card', style: 'flex:none;min-height:150px' + (hot ? ';border-color:#ff4d4d' : '') }, ...body),
+        bottom(hot && btn('↷ Passer ce gage (sans pénalité)', () => { turn++; screen(); }, 'warn sm'), btn('Joueur suivant : ' + P[(turn + 1) % P.length].name + ' ➜', () => { turn++; screen(); }, 'primary huge'))), 'game');
+    }
+    screen();
+  }
+});
+
+/* ---------------------------------------------------------------
+   22. ROULETTE DES DOIGTS
+   --------------------------------------------------------------- */
+const FINGER_COLORS = ['#ff3d7f', '#3dd9ff', '#ffc53d', '#2ee59d', '#9b5cff', '#ff8a3d', '#f5ff3d', '#ff5cd6', '#5c9bff', '#a8ff5c'];
+Object.assign(GAMES.doigts, {
+  rules: ['Tout le monde pose un doigt sur l\'écran et ne bouge plus.', 'Après quelques secondes, le téléphone choisit au hasard.', 'Mode « Un perdant » : le doigt choisi prend la pénalité. Mode « Équipes » : les doigts sont répartis en deux équipes.'],
+  settings: () => [{ key: 'mode', label: 'Mode', type: 'choice', def: 'one', options: [{ v: 'one', label: 'Un perdant' }, { v: 'teams', label: 'Deux équipes' }] }],
+  start(run) {
+    const mode = run.opts.mode;
+    let fingers, state, tmr, used;
+    const area = h('div', { class: 'fingers' }), msg = h('div', { class: 'f-msg' });
+    const clear = () => { clearTimeout(tmr); area.classList.remove('arm'); };
+    run.cleanups.push(clear);
+    function reset() {
+      clear(); fingers = new Map(); state = 'wait'; used = 0;
+      area.querySelectorAll('.finger').forEach(e => e.remove());
+      msg.replaceChildren(h('div', { style: 'font-size:46px' }, '👆'), h('b', 'Posez tous un doigt'), h('span', { class: 'mute' }, mode === 'teams' ? 'Au moins 2 doigts' : 'Au moins 2 doigts, et ne bougez plus'));
+      msg.style.display = '';
+    }
+    const changed = () => {
+      if (state !== 'wait' && state !== 'arm') return;
+      clear(); state = 'wait';
+      msg.style.display = fingers.size ? 'none' : '';
+      if (fingers.size >= 2) tmr = setTimeout(() => { state = 'arm'; area.classList.add('arm'); sfx('tick'); vibe(20); tmr = setTimeout(choose, 1600); }, 1200);
+    };
+    const pos = (f, e) => { const r = area.getBoundingClientRect(); f.el.style.left = (e.clientX - r.left) + 'px'; f.el.style.top = (e.clientY - r.top) + 'px'; };
+    area.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      if (state === 'done' || fingers.has(e.pointerId)) return;
+      const col = FINGER_COLORS[used++ % FINGER_COLORS.length];
+      const f = { el: h('div', { class: 'finger', style: '--fc:' + col }) };
+      pos(f, e); area.append(f.el); fingers.set(e.pointerId, f); sfx('tap'); vibe(10);
+      try { area.setPointerCapture(e.pointerId); } catch (_) {}
+      changed();
+    });
+    area.addEventListener('pointermove', e => { const f = fingers.get(e.pointerId); if (f && state !== 'done') pos(f, e); });
+    const up = e => {
+      const f = fingers.get(e.pointerId); if (!f || state === 'done') return;
+      f.el.remove(); fingers.delete(e.pointerId); changed();
+    };
+    ['pointerup', 'pointercancel'].forEach(ev => area.addEventListener(ev, up));
+    area.addEventListener('contextmenu', e => e.preventDefault());
+    function choose() {
+      if (RUN !== run) return;
+      state = 'done'; area.classList.remove('arm');
+      const fs = shuffle([...fingers.values()]);
+      sfx('win'); vibe([80, 50, 160]);
+      let result;
+      if (mode === 'teams') {
+        fs.forEach((f, i) => { f.el.style.setProperty('--fc', i % 2 ? '#5c9bff' : '#ff6fa5'); f.el.classList.add('win'); });
+        result = [h('b', '🩷 Équipe Rose · 💙 Équipe Bleue'), h('span', { class: 'mute' }, 'Regardez la couleur sous votre doigt.')];
+      } else {
+        const loser = fs[0];
+        fs.slice(1).forEach(f => f.el.classList.add('lose')); loser.el.classList.add('win');
+        result = [h('b', '👆 Ce doigt est choisi !'), h('span', ALC() ? '2 gorgées (ou un gage si sans alcool) : « ' + Deck.draw('gages', gagePool()) + ' »' : 'Gage : « ' + Deck.draw('gages', gagePool()) + ' »')];
+      }
+      res.replaceChildren(...result, btn('🔁 Relancer', reset, 'primary'));
+      res.style.display = '';
+    }
+    const res = h('div', { class: 'f-res', style: 'display:none' });
+    const origReset = reset;
+    reset = function () { res.style.display = 'none'; origReset(); };
+    show(gview(h('div', { class: 'fingers-wrap' }, area, msg, res)), 'game');
+    reset();
+  }
+});
 </script>
 
 <!-- ================================================================
@@ -2438,7 +3070,7 @@ function home() {
       style: `background:linear-gradient(150deg,${g.color}38,${g.color}0d);border-color:${g.color}66`,
       onclick: () => { sfx('tap'); playable(g) ? openGame(g.id) : toast(g.name + ' arrive à la prochaine étape !'); }
     }, !playable(g) && h('span', { class: 'badge' }, 'Bientôt'),
-      h('div', { class: 'gi' }, g.icon), h('div', h('div', { class: 'gn' }, g.name), h('div', { class: 'gp' }, g.min === g.max ? g.min + ' joueurs' : g.min + (g.max >= 20 ? ' joueurs et +' : ' à ' + g.max + ' joueurs')))))),
+      h('div', { class: 'gi' }, g.icon), h('div', h('div', { class: 'gn' }, g.name), h('div', { class: 'gp' }, g.min === g.max ? g.min + ' joueurs' : (g.max >= 20 ? (g.min === 1 ? 'Seul ou à plusieurs' : g.min + ' joueurs et +') : g.min + ' à ' + g.max + ' joueurs')))))),
     !list.length && h('p', { class: 'center mute' }, 'Aucun jeu pour ce filtre.'),
     h('div', { class: 'bottom', style: 'position:sticky;bottom:calc(env(safe-area-inset-bottom) + 10px)' },
       btn('🎲 Jeu au hasard', () => {
@@ -2514,8 +3146,7 @@ function myCards() {
     h('div', { class: 'topbar' }, iconBtn('←', home, 'Retour'), h('div', { class: 'tb-title' }, '🃏 Mes cartes')),
     h('p', { class: 'mute' }, 'Ajoute tes propres cartes et private jokes : elles sont mélangées au paquet du jeu.'),
     h('div', { class: 'list' }, gs.map(g => h('button', { class: 'li', style: '--c:' + g.color, onclick: () => myCardsGame(g) },
-      h('span', { style: 'font-size:26px' }, g.icon), h('span', { class: 'nm' }, g.name), h('span', { class: 'mute' }, (S.custom[g.id] || []).length + ' ›')))),
-    h('p', { class: 'mute center', style: 'font-size:14px' }, 'Les autres jeux s\'ajouteront ici au fil des étapes.')), 'cards');
+      h('span', { style: 'font-size:26px' }, g.icon), h('span', { class: 'nm' }, g.name), h('span', { class: 'mute' }, (S.custom[g.id] || []).length + ' ›'))))), 'cards');
 }
 function myCardsGame(g) {
   const fields = g.custom.fields.map(ph => h('input', { class: 'field', placeholder: ph, maxlength: 60, autocomplete: 'off' }));
@@ -2567,7 +3198,7 @@ function openGame(id) {
 
   show(h('div', { class: 'screen', style: '--c:' + g.color },
     h('div', { class: 'topbar' }, iconBtn('←', home, 'Retour'), h('div', { class: 'tb-title' })),
-    h('div', { class: 'g-head' }, h('div', { class: 'g-ico' }, g.icon), h('h2', g.name), h('div', { class: 'mute' }, CATS[g.cat] + ' · ' + g.min + (g.max >= 20 ? '+' : '–' + g.max) + ' joueurs')),
+    h('div', { class: 'g-head' }, h('div', { class: 'g-ico' }, g.icon), h('h2', g.name), h('div', { class: 'mute' }, CATS[g.cat] + ' · ' + (g.max >= 20 && g.min === 1 ? 'seul ou à plusieurs' : g.min + (g.max >= 20 ? '+' : '–' + g.max) + ' joueurs'))),
     h('div', { class: 'rules' }, g.rules.map(r => h('p', r))),
     defs.map(setUI),
     h('div', { class: 'set' }, h('div', { class: 'set-l' }, 'Qui joue ? ', h('small', n + ' sélectionné' + (n > 1 ? 's' : ''))),

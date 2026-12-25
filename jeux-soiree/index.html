@@ -2454,7 +2454,25 @@ Object.assign(GAMES.quiarepondu, {
 const Tilt = {
   needPerm: typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function',
   granted: false,
-  async ask() { try { this.granted = (await DeviceOrientationEvent.requestPermission()) === 'granted'; } catch (e) { this.granted = false; } return this.granted; }
+  async ask() {
+    let ok = false;
+    try { if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') ok = (await DeviceMotionEvent.requestPermission()) === 'granted'; } catch (e) {}
+    try { ok = ((await DeviceOrientationEvent.requestPermission()) === 'granted') || ok; } catch (e) {}
+    this.granted = ok; return ok;
+  },
+  // Gravité filtrée dans le repère du téléphone (accéléromètre) : z = axe sortant de l'écran.
+  g: null, on: false,
+  onMotion(e) {
+    const a = e.accelerationIncludingGravity; if (!a || a.x == null || a.z == null) return;
+    const k = .35, G = Tilt.g;
+    Tilt.g = G ? { x: G.x + k * (a.x - G.x), y: G.y + k * (a.y - G.y), z: G.z + k * (a.z - G.z) } : { x: a.x, y: a.y, z: a.z };
+  },
+  start() { if (!this.on) { this.on = true; this.g = null; window.addEventListener('devicemotion', this.onMotion); } },
+  stop() { this.on = false; window.removeEventListener('devicemotion', this.onMotion); },
+  // Part de la gravité selon l'axe de l'écran, de -1 à 1 (signe brut, à calibrer).
+  zRatio() { const g = this.g; if (!g) return null; const m = Math.hypot(g.x, g.y, g.z); return m > 4 ? g.z / m : null; },
+  // Signe par défaut : la spec donne z > 0 écran vers le plafond ; Safari iOS renvoie l'inverse.
+  defSign: /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? -1 : 1
 };
 async function landscapeOn() {
   try { if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen(); } catch (e) {}
@@ -2471,13 +2489,14 @@ Object.assign(GAMES.quisuisje, {
     { key: 'theme', label: 'Thème', type: 'choice', def: 'Mélange', options: ['Mélange'].concat(qsjThemes()).map(v => ({ v, label: v })) },
     { key: 'dur', label: 'Durée', type: 'choice', def: 60, options: [30, 60, 90].map(v => ({ v, label: v + ' s' })) },
     { key: 'turns', label: 'Passages par joueur', type: 'choice', def: 1, options: [1, 2, 3].map(v => ({ v, label: String(v) })) },
-    { key: 'touch', label: 'Mode tactile', type: 'toggle', def: false, hint: 'Sans capteurs : les autres touchent l\'écran (droite = trouvé, gauche = passer)' }
+    { key: 'touch', label: 'Mode tactile', type: 'toggle', def: false, hint: 'Sans capteurs : les autres touchent l\'écran (droite = trouvé, gauche = passer)' },
+    { key: 'invert', label: 'Inverser l\'inclinaison', type: 'toggle', def: false, hint: 'Si « trouvé » et « passer » sont inversés sur ton téléphone' }
   ],
   custom: { label: 'Mots à deviner (thème « Mes cartes »)', fields: ['Mot ou personnage'] },
   start(run) {
     const P = run.players, o = run.opts, score = new Map(P.map(p => [p, 0]));
-    let turn = 0, touch = o.touch;
-    run.cleanups.push(landscapeOff);
+    let turn = 0, touch = o.touch, sign = Tilt.defSign;
+    run.cleanups.push(landscapeOff, () => Tilt.stop());
     const themeCards = t => t === 'Mes cartes' ? (S.custom.quisuisje || []) : (CONTENT.quisuisje[t] || []);
     const cards = () => o.theme === 'Mélange' ? qsjThemes().flatMap(themeCards) : themeCards(o.theme);
     const draw = () => Deck.draw('qsj:' + o.theme, cards().length ? cards() : themeCards('Célébrités'));
@@ -2489,12 +2508,17 @@ Object.assign(GAMES.quisuisje, {
         if (await Tilt.ask()) { toast('Capteurs activés !'); } else { touch = true; toast('Refusé : on passe en mode tactile.'); }
         intro();
       }, 'warn');
+      if (!touch && !permBtn) Tilt.start();
       show(gview(h('div', { class: 'pass' }, h('div', { class: 'pass-ico' }, '🤔'), h('p', { class: 'mute', style: 'font-size:18px' }, 'Passe le téléphone à'),
         h('div', { class: 'pass-name' }, p.name),
         h('p', 'Tourne-le en paysage et pose-le sur ton front, écran vers les autres.'),
         h('p', { class: 'mute' }, touch ? '👆 Mode tactile : les autres touchent la droite si c\'est trouvé, la gauche pour passer.' : '⬇️ Incline vers le bas = trouvé · ⬆️ vers le haut = passer'),
         h('p', { class: 'mute' }, 'Thème : ' + o.theme + ' · ' + o.dur + ' s')),
-        bottom(permBtn, btn('Prêt ! ▶', () => { landscapeOn(); countdown(p); }, 'primary huge', { disabled: !!permBtn && !touch }),
+        bottom(permBtn, btn('Prêt ! ▶', () => {
+          // Le joueur tient le téléphone écran vers lui, donc vers le haut : on en déduit le signe.
+          const z = Tilt.zRatio(); if (z != null && Math.abs(z) > .3) sign = Math.sign(z);
+          landscapeOn(); countdown(p);
+        }, 'primary huge', { disabled: !!permBtn && !touch }),
           !touch && btn('Passer en mode tactile', () => { touch = true; intro(); }, 'ghost sm'))), 'game');
     }
     async function countdown(p) {
@@ -2521,20 +2545,29 @@ Object.assign(GAMES.quisuisje, {
         box.classList.add(ok ? 'ok' : 'ko'); word.textContent = ok ? 'Trouvé !' : 'Passé';
         setTimeout(() => { box.classList.remove('ok', 'ko'); lock = false; if (timer.running || timer.held) nextCard(); }, 600);
       }
+      const inv = o.invert ? -1 : 1;
+      // v > 0 : écran vers le plafond (tête en arrière) ; v < 0 : écran vers le sol (tête penchée).
+      function judge(v) {
+        if (v == null) return;
+        v *= inv;
+        if (Math.abs(v) < .3) armed = true;
+        else if (armed && !lock) { if (v < -.55) { armed = false; hit(true); } else if (v > .55) { armed = false; hit(false); } }
+      }
+      let src = null, poll = null;
       const onOri = e => {
-        if (e.beta == null || e.gamma == null) return;
-        got = true;
-        const r = Math.PI / 180, v = Math.cos(e.beta * r) * Math.cos(e.gamma * r);   // >0 écran vers le plafond, <0 vers le sol
-        if (Math.abs(v) < .35) armed = true;
-        else if (armed && !lock) { if (v < -.6) { armed = false; hit(true); } else if (v > .6) { armed = false; hit(false); } }
+        if (src === 'motion' || e.beta == null || e.gamma == null) return;
+        got = true; src = 'ori';
+        const r = Math.PI / 180; judge(Math.cos(e.beta * r) * Math.cos(e.gamma * r));
       };
-      const stopOri = () => window.removeEventListener('deviceorientation', onOri);
+      const stopOri = () => { window.removeEventListener('deviceorientation', onOri); clearInterval(poll); Tilt.stop(); };
       run.cleanups.push(stopOri);
       const timer = makeTimer(o.dur * 1000, {
         onTick: ms => { const s = Math.ceil(ms / 1000); if (+tm.textContent !== s && s <= 5 && s > 0) sfx('tick'); tm.textContent = s; },
         onEnd: () => { stopOri(); landscapeOff(); sfx('end'); vibe([300, 100, 300]); if (cur && !found.includes(cur) && !passed.includes(cur)) passed.push(cur); recap(p, found, passed); }
       });
       if (!touch) {
+        Tilt.start();
+        poll = setInterval(() => { const z = Tilt.zRatio(); if (z != null) { got = true; src = 'motion'; judge(z * sign); } }, 50);
         window.addEventListener('deviceorientation', onOri);
         setTimeout(() => { if (!got && timer.running) { touch = true; stopOri(); hint.replaceWith(zones); toast('Capteurs indisponibles : mode tactile'); } }, 1800);
       }
